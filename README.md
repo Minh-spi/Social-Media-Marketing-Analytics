@@ -1,6 +1,10 @@
 # Social Media Marketing Analytics Pipeline & Performance Dashboard
 
-Portfolio project phân tích hiệu suất nội dung social media: bối cảnh → xác định vấn đề → kiểm tra driver → thiết kế hành động và experiment → dashboard Dash.
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Vercel-D8315B?style=for-the-badge&logo=vercel&logoColor=white)](https://social-media-marketing-analytics-pi.vercel.app/)
+
+> **Live Web App:** [SocialPulse · Social Media Marketing Analytics Pipeline Dashboard](https://social-media-marketing-analytics-pi.vercel.app/)
+
+Portfolio project phân tích hiệu suất nội dung social media: bối cảnh → xác định vấn đề → kiểm tra driver → thiết kế hành động và experiment → dashboard (Dash & Web Static).
 
 | Bước | Tài liệu |
 | --- | --- |
@@ -8,7 +12,16 @@ Portfolio project phân tích hiệu suất nội dung social media: bối cản
 | 2. Xác định vấn đề | [Baseline & problem detection](2.%20Xác%20định%20vấn%20đề/README.md) |
 | 3. Phân tích nguyên nhân | [Driver analysis & limitations](3.%20Phân%20tích%20nguyên%20nhân/README.md) |
 | 4. Đưa giải pháp | [Recommendations & validation plan](4.%20Đưa%20giải%20pháp/README.md) |
-| 5. Dashboard / Data App | [Dash app](5.%20Dashboard/README.md) |
+| 5. Dashboard / Data App | [Dash app](5.%20Dashboard/README.md) · [Web Dashboard (index.html)](index.html) |
+
+## Web Dashboard (Vercel)
+
+- **Live URL:** [https://social-media-marketing-analytics-pi.vercel.app/](https://social-media-marketing-analytics-pi.vercel.app/)
+- Giao diện web tĩnh (`index.html` + `dashboard_data.js`) được tổng hợp trực tiếp từ dữ liệu `5,600` records và kết quả **5 bước phân tích** thông qua `build_dashboard_data.py`.
+- Để cập nhật dữ liệu cho web sau khi thay đổi dataset hoặc artifacts, chạy:
+  ```powershell
+  & ".venv/Scripts/python.exe" build_dashboard_data.py
+  ```
 
 Các finding là observational; residual không phải causal effect. Source ER/CTR chưa xác nhận công thức, không có official KPI target. Kế hoạch experiment chưa phải kết quả test đã chạy.
 
