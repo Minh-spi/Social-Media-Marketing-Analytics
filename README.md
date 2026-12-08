@@ -78,17 +78,6 @@ Dashboard: **http://127.0.0.1:8050**. App đọc trực tiếp artifacts bước
 Dependencies app/phân tích ở [requirements.txt](requirements.txt); dependencies app tối thiểu ở [dashboard requirements](5.%20Dashboard/requirements.txt). JupyterLab và kernel được tách vào [requirements-notebooks.txt](requirements-notebooks.txt): `python -m pip install -r requirements-notebooks.txt` bằng interpreter venv. Các phiên bản scientific packages được chọn theo môi trường đã dùng để tạo output; dependency ranges chưa phải lock toàn bộ transitive dependencies.
 
 Windows có thể báo đường dẫn quá dài khi cài JupyterLab vào folder project này. Dashboard không cần JupyterLab. Có thể dùng VS Code với kernel `.venv` để làm notebook; launcher chỉ cài dependencies dashboard, không cài JupyterLab.
-
-## Đưa lên GitHub
-
-Commit code, `requirements.txt`, Markdown, notebooks và artifacts cần cho app. **Không commit `.venv`**, `.deps`, cache hoặc `.env`: root `.gitignore` đã loại các file này. Máy clone mới phải tạo venv và cài requirements; không copy venv giữa máy.
-
-Repository hiện chưa được khởi tạo Git và chưa được push. `.gitignore` giữ datasets/artifacts cần cho dashboard chạy từ clone.
-
-Nếu cần snapshot dependency chính xác, chỉ tạo sau khi cài thành công và `pip check` pass:
-
-```powershell
-& ".venv/Scripts/python.exe" -m pip freeze > requirements-lock.txt
 ```
 
 Không tạo lock từ môi trường cài thiếu packages. Xem [environment status](ENVIRONMENT.md) cho trạng thái cài đặt trên máy hiện tại.
