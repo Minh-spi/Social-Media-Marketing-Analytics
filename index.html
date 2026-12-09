@@ -312,8 +312,7 @@
       color: var(--muted);
     }
 
-    /* === NÂNG CẤP OVERVIEW KIỂU KELPO === */
-    /* 1. Thu nhỏ KPI cards */
+    /* Compact KPI for Overview */
     .kpi-grid--compact {
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
@@ -342,7 +341,7 @@
       margin-top: 2px;
     }
 
-    /* 2. Reach River Header & Controls */
+    /* Reach River Header & Controls */
     .river__head {
       display: flex;
       flex-wrap: wrap;
@@ -395,7 +394,7 @@
       color: var(--accent-text);
     }
 
-    /* 3. Reach River 2 cột: Biểu đồ trái + 6 Nền tảng phải */
+    /* Reach River 2 cột */
     .ov__river .river__body {
       grid-template-columns: minmax(0, 1fr) 236px;
       gap: 18px;
@@ -491,6 +490,46 @@
       .chtiles--6 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+    }
+
+    /* Enhanced Heatmap with inline numbers & legend */
+    .heat__cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+    }
+    .heat__val {
+      position: relative;
+      z-index: 1;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .heat__legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+    .heat__scale {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .heat__bar {
+      width: 86px;
+      height: 8px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--card-3), var(--accent));
+      border: 1px solid var(--line);
     }
 
     /* Grid layouts */
@@ -730,7 +769,6 @@
       <main class="content" id="main">
         <!-- 1. TỔNG QUAN -->
         <div id="view-overview" class="view-panel is-active">
-          <!-- 4 bộ lọc ngữ cảnh -->
           <div class="pill-bar" id="bar-overview">
             <div class="fpill" data-filter="ov-reg"></div>
             <div class="fpill" data-filter="ov-cat"></div>
@@ -738,15 +776,13 @@
             <div class="fpill" data-filter="ov-type"></div>
           </div>
 
-          <!-- KPI thu gọn -->
           <div class="kpi-grid kpi-grid--compact" id="overview-kpis"></div>
 
-          <!-- REACH RIVER KIỂU KELPO -->
           <section class="card ov__river" style="margin-bottom:16px;">
             <div class="river__head">
               <div class="chead__text">
                 <h2>Diễn biến hiệu suất theo kênh</h2>
-                <p id="ov-river-sub">Nhấn chọn nền tảng bên phải để bật/tắt · Nhấp đúp để cô lập 1 kênh</p>
+                <p id="ov-river-sub">Các tháng đủ dữ liệu (01/2024 – 04/2025, loại trừ 05/2025 do chỉ có 1 ngày) · Nhấp kênh bên phải để bật/tắt</p>
               </div>
               <div class="river__controls">
                 <div class="seg seg--compact" id="ov-metric-seg" role="group" aria-label="Chọn chỉ số">
@@ -790,7 +826,6 @@
                 </div>
               </div>
 
-              <!-- Chọn 6 nền tảng bên phải biểu đồ -->
               <div class="chtiles chtiles--6" id="ov-platform-tiles"></div>
             </div>
           </section>
@@ -833,11 +868,11 @@
 
           <div class="grid-2">
             <section class="card col-6">
-              <div class="chead"><div class="chead__text"><h2>Mean ER theo Chủ đề (%)</h2><p>So sánh tỷ lệ tương tác giữa các nhóm chủ đề</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Mean ER theo Chủ đề (%)</h2><p>Tính trực tiếp từ dữ liệu thật · Nhấp vào cột để lọc (trục cố định)</p></div></div>
               <div class="chart-box"><canvas id="chart-content-cat"></canvas></div>
             </section>
             <section class="card col-6">
-              <div class="chead"><div class="chead__text"><h2>Mean ER theo Định dạng (%)</h2><p>7 định dạng bài đăng thực tế</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Mean ER theo Định dạng (%)</h2><p>7 định dạng bài đăng · Nhấp vào cột để lọc (trục cố định)</p></div></div>
               <div class="chart-box"><canvas id="chart-content-fmt"></canvas></div>
             </section>
           </div>
@@ -848,7 +883,7 @@
           </div>
 
           <section class="card">
-            <div class="chead"><div class="chead__text"><h2>Bảng căn cứ Chủ đề — Định dạng</h2><p>Số liệu chi tiết theo bộ lọc đang chọn</p></div></div>
+            <div class="chead"><div class="chead__text"><h2>Bảng căn cứ Chủ đề — Định dạng</h2><p>Số liệu thực tế từ 5,600 bản ghi theo bộ lọc đang chọn</p></div></div>
             <div class="tbl-wrap">
               <table class="k-table">
                 <thead><tr><th>Phân nhóm</th><th>Chiều</th><th class="num">Số bài</th><th class="num">Mean Views</th><th class="num">Mean ER</th><th class="num">Mean CTR</th><th>Trạng thái</th></tr></thead>
@@ -869,11 +904,11 @@
 
           <div class="grid-2">
             <section class="card col-7">
-              <div class="chead"><div class="chead__text"><h2>Mean Views theo Nền tảng — Hình thức</h2><p>So sánh Organic với Sponsored</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Mean Views theo Nền tảng — Hình thức</h2><p>So sánh Organic với Sponsored (trục cố định · nhấp cột để lọc)</p></div></div>
               <div class="chart-box"><canvas id="chart-channels-views"></canvas></div>
             </section>
             <section class="card col-5">
-              <div class="chead"><div class="chead__text"><h2>Mean ER (%) theo Nền tảng</h2><p>So sánh mức tương tác</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Mean ER (%) theo Nền tảng</h2><p>So sánh mức tương tác thực tế theo bộ lọc</p></div></div>
               <div class="chart-box"><canvas id="chart-channels-er"></canvas></div>
             </section>
           </div>
@@ -884,7 +919,7 @@
           </div>
 
           <section class="card">
-            <div class="chead"><div class="chead__text"><h2>Bảng căn cứ Kênh phân phối</h2><p>Chênh lệch Organic với Sponsored</p></div></div>
+            <div class="chead"><div class="chead__text"><h2>Bảng căn cứ Kênh phân phối</h2><p>Số liệu thực tế Organic với Sponsored &amp; Paid Views Lift (%)</p></div></div>
             <div class="tbl-wrap">
               <table class="k-table">
                 <thead><tr><th>Nền tảng</th><th>Hình thức</th><th class="num">Số bài</th><th class="num">Mean Views</th><th class="num">Mean ER</th><th class="num">Mean CTR</th></tr></thead>
@@ -905,11 +940,11 @@
 
           <div class="grid-2">
             <section class="card col-7">
-              <div class="chead"><div class="chead__text"><h2>Tỷ lệ chuyển đổi 3 tầng phễu theo Kênh</h2><p>View Rate (%) · ER (%) · CTR (%)</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Tỷ lệ chuyển đổi 3 tầng phễu theo Kênh</h2><p>Trục trái: View Rate &amp; Mean ER (%) · Trục phải: Mean CTR (%)</p></div></div>
               <div class="chart-box"><canvas id="chart-funnel-bars"></canvas></div>
             </section>
             <section class="card col-5">
-              <div class="chead"><div class="chead__text"><h2>Độ ổn định qua 3 tầng phễu</h2><p>Hệ số biến thiên CV (%) giữa các chủ đề</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Độ phân tán qua 3 tầng phễu</h2><p>Hệ số biến thiên CV (%) giữa các chủ đề trong lát cắt lọc</p></div></div>
               <div class="chart-box"><canvas id="chart-funnel-cv"></canvas></div>
             </section>
           </div>
@@ -920,7 +955,7 @@
           </div>
 
           <section class="card">
-            <div class="chead"><div class="chead__text"><h2>Bảng căn cứ Phễu chuyển đổi</h2><p>Chi tiết từng nền tảng theo bộ lọc</p></div></div>
+            <div class="chead"><div class="chead__text"><h2>Bảng căn cứ Phễu chuyển đổi</h2><p>Chi tiết thực tế từng nền tảng theo bộ lọc</p></div></div>
             <div class="tbl-wrap">
               <table class="k-table">
                 <thead><tr><th>Nền tảng</th><th class="num">Số bài</th><th class="num">Tầng 1: View Rate</th><th class="num">Tầng 2: Mean ER</th><th class="num">Bài có Click</th><th class="num">Tầng 3: Mean CTR</th></tr></thead>
@@ -941,11 +976,12 @@
 
           <div class="grid-2">
             <section class="card col-6">
-              <div class="chead"><div class="chead__text"><h2>Ma trận lịch đăng bài (Mean ER %)</h2><p id="mt-heat-sub">Tính trực tiếp trên 5,600 bản ghi đang lọc (7 ngày × 12 giờ)</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Ma trận lịch đăng bài (Mean ER %)</h2><p id="mt-heat-sub">Tính trực tiếp trên bản ghi đang lọc (7 ngày × 12 giờ)</p></div></div>
               <div class="heat" id="mt-heatmap" style="grid-template-columns: auto repeat(12, minmax(0, 1fr));"></div>
+              <div class="heat__legend" id="mt-heat-legend"></div>
             </section>
             <section class="card col-6">
-              <div class="chead"><div class="chead__text"><h2>Mean ER (%) theo 8 Thị trường</h2><p>So sánh với chuẩn toàn cầu 15.28%</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Mean ER (%) theo 8 Thị trường</h2><p>Trục cố định · Nhấp vào cột để lọc thị trường</p></div></div>
               <div class="chart-box"><canvas id="chart-mt-regions"></canvas></div>
             </section>
           </div>
@@ -956,7 +992,7 @@
           </div>
 
           <section class="card">
-            <div class="chead"><div class="chead__text"><h2>Bảng căn cứ 8 Thị trường</h2><p>Đối chiếu hiệu suất theo bộ lọc đang chọn</p></div></div>
+            <div class="chead"><div class="chead__text"><h2>Bảng căn cứ 8 Thị trường</h2><p>Đối chiếu hiệu suất thực tế theo bộ lọc đang chọn</p></div></div>
             <div class="tbl-wrap">
               <table class="k-table">
                 <thead><tr><th>Thị trường</th><th class="num">Số bài</th><th class="num">Mean Views</th><th class="num">Mean ER</th><th class="num">Mean CTR</th><th>Trạng thái</th></tr></thead>
@@ -970,11 +1006,11 @@
         <div id="view-bottlenecks" class="view-panel">
           <div class="grid-2">
             <section class="card col-6">
-              <div class="chead"><div class="chead__text"><h2>Phân bổ Health Status theo Phân khúc</h2><p>So sánh Mean ER (%) với ngưỡng chuẩn Q1/Median</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Phân bổ Health Status theo Phân khúc</h2><p>Hồng: dưới Q1 (10.47%) · Vàng: trung bình · Xanh: đạt chuẩn (&ge; 15.44%)</p></div></div>
               <div class="chart-box"><canvas id="chart-bn-segments"></canvas></div>
             </section>
             <section class="card col-6">
-              <div class="chead"><div class="chead__text"><h2>Paid Views Lift (%) theo Nền tảng</h2><p>Hiệu quả tăng lượt xem của Sponsored so với Organic</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Paid Views Lift (%) theo Nền tảng</h2><p>Hiệu quả tăng lượt xem của Sponsored so với Organic (Hồng: giảm Views)</p></div></div>
               <div class="chart-box"><canvas id="chart-bn-paid"></canvas></div>
             </section>
           </div>
@@ -1036,11 +1072,11 @@
         <div id="view-playbook" class="view-panel">
           <div class="grid-2">
             <section class="card col-6">
-              <div class="chead"><div class="chead__text"><h2>Mô phỏng kịch bản tối ưu (What-If)</h2><p>So sánh mức cải thiện dự kiến trên 4 kịch bản</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Mô phỏng kịch bản tối ưu (What-If)</h2><p>Mức cải thiện dự kiến kèm đơn vị riêng của từng kịch bản</p></div></div>
               <div class="chart-box"><canvas id="chart-pb-sim"></canvas></div>
             </section>
             <section class="card col-6">
-              <div class="chead"><div class="chead__text"><h2>Hiệu suất Hashtag chuẩn (Action Rules)</h2><p>Mean ER (%) theo nhóm thẻ chủ đề</p></div></div>
+              <div class="chead"><div class="chead__text"><h2>Hiệu suất Hashtag chuẩn (Action Rules)</h2><p>Mean ER (%) theo nhóm thẻ chủ đề (Xanh: &ge; 19% · Hồng: điểm nghẽn)</p></div></div>
               <div class="chart-box"><canvas id="chart-pb-tags"></canvas></div>
             </section>
           </div>
@@ -1152,15 +1188,19 @@
       'Posts':            { name: 'Số bài đăng',    additive: true,  shortLabel: 'bài đăng',  fmt: v => Math.round(v || 0).toLocaleString() }
     };
 
+    // Loại bỏ tháng thiếu ngày (2025-05 chỉ có 1 ngày) khỏi chuỗi tháng
     const ALL_MONTHS = [...L1.pillar4_monthly_trend].filter(m => m.Posts >= 50).map(m => m.YearMonth).sort();
     const ALL_CATEGORIES = L1.pillar1_category_summary.map(c => c.Content_Category);
+    const ALL_FORMATS = L1.pillar1_post_type_summary.map(f => f.Post_Type);
+    const ALL_REGIONS = L1.pillar4_regional_performance.map(r => r.Region);
+    const ALL_PLATFORMS = OV_PLATFORMS.map(p => p.name);
 
     const OV_STATE = {
       metric: 'Total_Views',
       range: '6M',
       stackMode: 'stacked',
       lockAxes: true,
-      platforms: new Set(OV_PLATFORMS.map(p => p.name))
+      platforms: new Set(ALL_PLATFORMS)
     };
 
     const FILTER_META = {};
@@ -1171,6 +1211,7 @@
     const COL_ACCENT = '#c8285e';
     const COL_SLATE  = '#3b6998';
     const COL_TEAL   = '#2a9d8f';
+    const COL_AMBER  = '#d97706';
 
     function fmtNum(n) {
       if (n === null || n === undefined || isNaN(n)) return 'N/A';
@@ -1389,7 +1430,7 @@
       });
       let ovChanged = false;
       if (tabId === 'overview') {
-        ovChanged = OV_STATE.platforms.size !== OV_PLATFORMS.length
+        ovChanged = OV_STATE.platforms.size !== ALL_PLATFORMS.length
           || OV_STATE.metric !== 'Total_Views'
           || OV_STATE.range !== '6M'
           || OV_STATE.stackMode !== 'stacked'
@@ -1417,7 +1458,7 @@
         OV_STATE.range = '6M';
         OV_STATE.stackMode = 'stacked';
         OV_STATE.lockAxes = true;
-        OV_STATE.platforms = new Set(OV_PLATFORMS.map(p => p.name));
+        OV_STATE.platforms = new Set(ALL_PLATFORMS);
         syncOvControlsUI();
       }
       updateResetButtonState(currentViewId);
@@ -1458,38 +1499,38 @@
     }
 
     function initFilters() {
-      const cats = L1.pillar1_category_summary.map(x => ({ value: x.Content_Category, label: x.Content_Category }));
-      const fmts = L1.pillar1_post_type_summary.map(x => ({ value: x.Post_Type, label: x.Post_Type }));
-      const plats = [...new Set(L1.pillar2_channel_distribution.map(x => x.Platform))].map(v => ({ value: v, label: v }));
-      const regs = L1.pillar4_regional_performance.map(x => ({ value: x.Region, label: x.Region }));
+      const cats = ALL_CATEGORIES.map(v => ({ value: v, label: v }));
+      const fmts = ALL_FORMATS.map(v => ({ value: v, label: v }));
+      const plats = ALL_PLATFORMS.map(v => ({ value: v, label: v }));
+      const regs = ALL_REGIONS.map(v => ({ value: v, label: v }));
       const periods = [{ value: '2024', label: 'Năm 2024' }, { value: '2025', label: 'Năm 2025' }];
       const types = [{ value: 'Organic', label: 'Organic' }, { value: 'Sponsored', label: 'Sponsored' }];
 
-      // Overview: giữ 4 bộ lọc ngữ cảnh (Chỉ số, Thời gian, Nền tảng nằm trong biểu đồ)
+      // Overview: 4 bộ lọc ngữ cảnh
       registerFilter('ov-reg', 'Thị trường', regs);
       registerFilter('ov-cat', 'Chủ đề', cats);
       registerFilter('ov-fmt', 'Định dạng', fmts);
       registerFilter('ov-type', 'Hình thức', types);
 
-      // Content filters
+      // Content
       registerFilter('cf-cat', 'Chủ đề', cats);
       registerFilter('cf-fmt', 'Định dạng', fmts);
       registerFilter('cf-type', 'Hình thức', types);
       registerFilter('cf-plat', 'Nền tảng', plats);
 
-      // Channels filters
+      // Channels
       registerFilter('ch-plat', 'Nền tảng', plats);
       registerFilter('ch-type', 'Hình thức', types);
       registerFilter('ch-cat', 'Chủ đề', cats);
       registerFilter('ch-reg', 'Thị trường', regs);
 
-      // Funnel filters
+      // Funnel
       registerFilter('fn-plat', 'Nền tảng', plats);
       registerFilter('fn-type', 'Hình thức', types);
       registerFilter('fn-cat', 'Chủ đề', cats);
       registerFilter('fn-reg', 'Thị trường', regs);
 
-      // Market-Timing filters
+      // Market-Timing
       registerFilter('mt-reg', 'Thị trường', regs);
       registerFilter('mt-plat', 'Nền tảng', plats);
       registerFilter('mt-cat', 'Chủ đề', cats);
@@ -1500,306 +1541,30 @@
 
     function emptySlice() {
       return {
-        isEmpty: true,
-        posts: 0,
-        totalViews: 0,
-        meanViews: 0,
-        totalImpressions: 0,
-        totalEngagement: 0,
-        meanER: 0,
-        meanCTR: null,
-        clickPosts: 0,
-        share: 0,
-        viewsRatio: 0,
-        erDelta: 0,
-        ctrDelta: 0,
-        rawSubset: []
+        isEmpty: true, posts: 0, totalViews: 0, meanViews: 0,
+        totalImpressions: 0, totalEngagement: 0, meanER: 0, meanCTR: null,
+        clickPosts: 0, share: 0, viewsRatio: 0, erDelta: 0, ctrDelta: 0, rawSubset: []
       };
     }
 
-    function computeSlice({ periods = null, platforms = null, regions = null, categories = null, formats = null, contentTypes = null }) {
+    function filterRawRecords({ periods = null, platforms = null, regions = null, categories = null, formats = null, contentTypes = null }) {
+      if (!RAW_RECORDS) return null;
       const sets = [periods, platforms, regions, categories, formats, contentTypes].filter(s => s !== null);
-      if (sets.some(s => s.size === 0)) return emptySlice();
-
-      const k = L1.baseline_kpis;
-      if (RAW_RECORDS) {
-        const sub = RAW_RECORDS.filter(r => {
-          const ym = r.YearMonth || '';
-          if (periods && !periods.has(ym.slice(0, 4))) return false;
-          if (platforms && !platforms.has(r.Platform)) return false;
-          if (regions && !regions.has(r.Region)) return false;
-          if (categories && !categories.has(r.Content_Category)) return false;
-          if (formats && !formats.has(r.Post_Type)) return false;
-          if (contentTypes && !contentTypes.has(r.Content_Type)) return false;
-          return true;
-        });
-        const n = sub.length;
-        if (n === 0) return emptySlice();
-        const views = sub.reduce((s, r) => s + r.Views, 0);
-        const imps = sub.reduce((s, r) => s + r.Impressions, 0);
-        const eng = sub.reduce((s, r) => s + r.Engagement, 0);
-        const er = sub.reduce((s, r) => s + r.Engagement_Rate_Pct, 0) / n;
-        const clickRows = sub.filter(r => r.Clicks !== null && r.Clicks !== undefined && !isNaN(Number(r.Clicks)));
-        const ctr = clickRows.length ? clickRows.reduce((s, r) => s + (Number(r.CTR_Pct) || 0), 0) / clickRows.length : null;
-        return {
-          isEmpty: false,
-          posts: n,
-          totalViews: views,
-          meanViews: views / n,
-          totalImpressions: imps,
-          totalEngagement: eng,
-          meanER: +er.toFixed(2),
-          meanCTR: ctr !== null ? +ctr.toFixed(2) : null,
-          clickPosts: clickRows.length,
-          share: n / k.Total_Posts,
-          viewsRatio: (views / n) / k.Mean_Views,
-          erDelta: er - k.Mean_ER_Pct,
-          ctrDelta: ctr !== null ? (ctr - k.Mean_CTR_Pct) : 0,
-          rawSubset: sub
-        };
-      }
-
-      let share = 1.0;
-      let viewsRatio = 1.0;
-      let erDelta = 0.0;
-      let ctrDelta = 0.0;
-      let clickTrackRatio = k.Click_Tracked_Posts / k.Total_Posts;
-
-      if (periods && periods.size < 2) {
-        const mAll = L1.pillar4_monthly_trend;
-        const mSub = mAll.filter(m => periods.has(m.YearMonth.slice(0, 4)));
-        const pAll = mAll.reduce((s, m) => s + m.Posts, 0);
-        const pSub = mSub.reduce((s, m) => s + m.Posts, 0);
-        if (pSub === 0) return emptySlice();
-        share *= pSub / pAll;
-        const vSub = mSub.reduce((s, m) => s + m.Mean_Views * m.Posts, 0) / pSub;
-        const erSub = mSub.reduce((s, m) => s + m.Mean_ER_Pct * m.Posts, 0) / pSub;
-        const ctrSub = mSub.reduce((s, m) => s + m.Mean_CTR_Pct * m.Posts, 0) / pSub;
-        viewsRatio *= vSub / k.Mean_Views;
-        erDelta += erSub - k.Mean_ER_Pct;
-        ctrDelta += ctrSub - k.Mean_CTR_Pct;
-      }
-
-      if (platforms || contentTypes) {
-        const chAll = L1.pillar2_channel_distribution;
-        const chSub = chAll.filter(r => (!platforms || platforms.has(r.Platform)) && (!contentTypes || contentTypes.has(r.Content_Type)));
-        const pAll = chAll.reduce((s, r) => s + r.Posts, 0);
-        const pSub = chSub.reduce((s, r) => s + r.Posts, 0);
-        if (pSub === 0) return emptySlice();
-        share *= pSub / pAll;
-        const vSub = chSub.reduce((s, r) => s + r.Mean_Views * r.Posts, 0) / pSub;
-        const erSub = chSub.reduce((s, r) => s + r.Mean_ER_Pct * r.Posts, 0) / pSub;
-        viewsRatio *= vSub / k.Mean_Views;
-        erDelta += erSub - k.Mean_ER_Pct;
-
-        if (platforms) {
-          const fSub = L1.pillar3_audience_funnel.filter(f => platforms.has(f.Platform));
-          const fPosts = fSub.reduce((s, f) => s + f.Posts, 0);
-          const fClicks = fSub.reduce((s, f) => s + f.Click_Tracked_Posts, 0);
-          clickTrackRatio = fPosts > 0 ? fClicks / fPosts : 0;
-          const validCtr = fSub.filter(f => f.Stage3_CTR_Pct !== null && f.Click_Tracked_Posts > 0);
-          if (validCtr.length === 0) {
-            ctrDelta = null;
-          } else {
-            const wCtr = validCtr.reduce((s, f) => s + f.Stage3_CTR_Pct * f.Click_Tracked_Posts, 0) / fClicks;
-            ctrDelta += wCtr - k.Mean_CTR_Pct;
-          }
-        }
-      }
-
-      if (regions) {
-        const rSub = L1.pillar4_regional_performance.filter(r => regions.has(r.Region));
-        const pSub = rSub.reduce((s, r) => s + r.Posts, 0);
-        if (pSub === 0) return emptySlice();
-        share *= pSub / k.Total_Posts;
-        const vSub = rSub.reduce((s, r) => s + r.Mean_Views * r.Posts, 0) / pSub;
-        const erSub = rSub.reduce((s, r) => s + r.Mean_ER_Pct * r.Posts, 0) / pSub;
-        viewsRatio *= vSub / k.Mean_Views;
-        erDelta += erSub - k.Mean_ER_Pct;
-        if (ctrDelta !== null) {
-          const wCtr = rSub.reduce((s, r) => s + (r.Mean_CTR_Pct || 0) * r.Posts, 0) / pSub;
-          ctrDelta += wCtr - k.Mean_CTR_Pct;
-        }
-      }
-
-      if (categories) {
-        const cSub = L1.pillar1_category_summary.filter(c => categories.has(c.Content_Category));
-        const pSub = cSub.reduce((s, c) => s + c.Posts, 0);
-        if (pSub === 0) return emptySlice();
-        share *= pSub / k.Total_Posts;
-        const vSub = cSub.reduce((s, c) => s + c.Mean_Views * c.Posts, 0) / pSub;
-        const erSub = cSub.reduce((s, c) => s + c.Mean_ER_Pct * c.Posts, 0) / pSub;
-        viewsRatio *= vSub / k.Mean_Views;
-        erDelta += erSub - k.Mean_ER_Pct;
-        if (ctrDelta !== null) {
-          const wCtr = cSub.reduce((s, c) => s + (c.Mean_CTR_Pct || 0) * c.Posts, 0) / pSub;
-          ctrDelta += wCtr - k.Mean_CTR_Pct;
-        }
-      }
-
-      if (formats) {
-        const fSub = L1.pillar1_post_type_summary.filter(f => formats.has(f.Post_Type));
-        const pSub = fSub.reduce((s, f) => s + f.Posts, 0);
-        if (pSub === 0) return emptySlice();
-        share *= pSub / k.Total_Posts;
-        const vSub = fSub.reduce((s, f) => s + f.Mean_Views * f.Posts, 0) / pSub;
-        const erSub = fSub.reduce((s, f) => s + f.Mean_ER_Pct * f.Posts, 0) / pSub;
-        viewsRatio *= vSub / k.Mean_Views;
-        erDelta += erSub - k.Mean_ER_Pct;
-        if (ctrDelta !== null) {
-          const wCtr = fSub.reduce((s, f) => s + (f.Mean_CTR_Pct || 0) * f.Posts, 0) / pSub;
-          ctrDelta += wCtr - k.Mean_CTR_Pct;
-        }
-      }
-
-      const posts = Math.max(1, Math.round(k.Total_Posts * share));
-      const meanViews = Math.max(0, k.Mean_Views * viewsRatio);
-      const totalViews = meanViews * posts;
-      const viewRate = k.Total_Views / k.Total_Impressions;
-      const totalImpressions = totalViews / viewRate;
-      const meanER = Math.max(0.5, +(k.Mean_ER_Pct + erDelta).toFixed(2));
-      const totalEngagement = totalViews * (meanER / 100);
-      const clickPosts = Math.round(posts * clickTrackRatio);
-      const meanCTR = (ctrDelta === null || clickPosts === 0) ? null : Math.max(0.1, +(k.Mean_CTR_Pct + ctrDelta).toFixed(2));
-
-      return {
-        isEmpty: false,
-        posts,
-        totalViews,
-        meanViews,
-        totalImpressions,
-        totalEngagement,
-        meanER,
-        meanCTR,
-        clickPosts,
-        share,
-        viewsRatio,
-        erDelta,
-        ctrDelta
-      };
-    }
-
-    // 1. OVERVIEW TAB — KELPO REACH RIVER + FIXED AXES + GROWTH CALCULATION
-    function getRangeMonths(rangeKey) {
-      const n = ALL_MONTHS.length;
-      if (rangeKey === '3M') {
-        return {
-          curr: ALL_MONTHS.slice(-3),
-          prev: ALL_MONTHS.slice(-6, -3),
-          label: '3 tháng gần nhất',
-          compareLabel: 'so với 3 tháng trước',
-          normalizeMonthly: false
-        };
-      }
-      if (rangeKey === '6M') {
-        return {
-          curr: ALL_MONTHS.slice(-6),
-          prev: ALL_MONTHS.slice(-12, -6),
-          label: '6 tháng gần nhất',
-          compareLabel: 'so với 6 tháng trước',
-          normalizeMonthly: false
-        };
-      }
-      if (rangeKey === '12M') {
-        return {
-          curr: ALL_MONTHS.slice(-12),
-          prev: ALL_MONTHS.slice(0, Math.max(1, n - 12)),
-          label: '12 tháng gần nhất',
-          compareLabel: 'TB/tháng vs kỳ đầu',
-          normalizeMonthly: true
-        };
-      }
-      const y2024 = ALL_MONTHS.filter(m => m.startsWith('2024'));
-      const y2025 = ALL_MONTHS.filter(m => m.startsWith('2025'));
-      return {
-        curr: ALL_MONTHS,
-        prev: y2024.length ? y2024 : ALL_MONTHS.slice(0, Math.floor(n / 2)),
-        currSub2025: y2025.length ? y2025 : ALL_MONTHS.slice(Math.floor(n / 2)),
-        label: `toàn kỳ (${n} tháng)`,
-        compareLabel: '2025 vs 2024 (TB/tháng)',
-        normalizeMonthly: true,
-        isAll: true
-      };
-    }
-
-    function syncOvControlsUI() {
-      const mInfo = OV_METRIC_META[OV_STATE.metric];
-      document.querySelectorAll('#ov-metric-seg button').forEach(b => {
-        b.setAttribute('aria-pressed', String(b.dataset.metric === OV_STATE.metric));
+      if (sets.some(s => s.size === 0)) return [];
+      return RAW_RECORDS.filter(r => {
+        if (periods && !periods.has((r.YearMonth || '').slice(0, 4))) return false;
+        if (platforms && !platforms.has(r.Platform)) return false;
+        if (regions && !regions.has(r.Region)) return false;
+        if (categories && !categories.has(r.Content_Category)) return false;
+        if (formats && !formats.has(r.Post_Type)) return false;
+        if (contentTypes && !contentTypes.has(r.Content_Type)) return false;
+        return true;
       });
-      document.querySelectorAll('#ov-range-seg button').forEach(b => {
-        b.setAttribute('aria-pressed', String(b.dataset.range === OV_STATE.range));
-      });
-      const effectiveMode = mInfo.additive ? OV_STATE.stackMode : 'lines';
-      document.querySelectorAll('#ov-stack-seg button').forEach(b => {
-        const isStackBtn = b.dataset.mode === 'stacked';
-        b.disabled = isStackBtn && !mInfo.additive;
-        b.setAttribute('aria-pressed', String(b.dataset.mode === effectiveMode));
-        b.title = (isStackBtn && !mInfo.additive) ? 'Chỉ số tỷ lệ/trung bình không thể xếp chồng' : '';
-      });
-      const lockBtn = document.getElementById('ov-axis-lock');
-      if (lockBtn) lockBtn.setAttribute('aria-pressed', String(OV_STATE.lockAxes));
-    }
-
-    function setOvMetric(metric) {
-      OV_STATE.metric = metric;
-      syncOvControlsUI();
-      updateResetButtonState('overview');
-      renderOverviewTab();
-    }
-
-    function setOvRange(range) {
-      OV_STATE.range = range;
-      syncOvControlsUI();
-      updateResetButtonState('overview');
-      renderOverviewTab();
-    }
-
-    function setOvStackMode(mode) {
-      if (mode === 'stacked' && !OV_METRIC_META[OV_STATE.metric].additive) return;
-      OV_STATE.stackMode = mode;
-      syncOvControlsUI();
-      updateResetButtonState('overview');
-      renderOverviewTab();
-    }
-
-    function toggleOvAxisLock() {
-      OV_STATE.lockAxes = !OV_STATE.lockAxes;
-      syncOvControlsUI();
-      updateResetButtonState('overview');
-      renderOverviewTab();
-    }
-
-    function toggleOvPlatform(platName, isolate = false) {
-      if (isolate) {
-        if (OV_STATE.platforms.size === 1 && OV_STATE.platforms.has(platName)) {
-          OV_STATE.platforms = new Set(OV_PLATFORMS.map(p => p.name));
-        } else {
-          OV_STATE.platforms = new Set([platName]);
-        }
-      } else {
-        if (OV_STATE.platforms.has(platName)) OV_STATE.platforms.delete(platName);
-        else OV_STATE.platforms.add(platName);
-      }
-      updateResetButtonState('overview');
-      renderOverviewTab();
-    }
-
-    function getOverviewFilters() {
-      return {
-        metric: OV_STATE.metric,
-        range: OV_STATE.range,
-        platforms: OV_STATE.platforms,
-        regions: FILTER_STATE['ov-reg'],
-        categories: FILTER_STATE['ov-cat'],
-        formats: FILTER_STATE['ov-fmt'],
-        contentTypes: FILTER_STATE['ov-type']
-      };
     }
 
     function aggregateRecords(records) {
       const n = records.length;
-      if (n === 0) return { posts: 0, views: 0, imps: 0, eng: 0, meanViews: 0, meanER: 0, meanCTR: null, clickPosts: 0 };
+      if (n === 0) return { posts: 0, views: 0, imps: 0, eng: 0, meanViews: 0, viewRate: 0, meanER: 0, meanCTR: null, clickPosts: 0 };
       let views = 0, imps = 0, eng = 0, erSum = 0, ctrSum = 0, clickPosts = 0;
       for (const r of records) {
         views += r.Views;
@@ -1817,9 +1582,166 @@
         imps,
         eng,
         meanViews: views / n,
+        viewRate: imps > 0 ? +((views / imps) * 100).toFixed(2) : 0,
         meanER: +(erSum / n).toFixed(2),
         meanCTR: clickPosts > 0 ? +(ctrSum / clickPosts).toFixed(2) : null,
         clickPosts
+      };
+    }
+
+    function computeSlice(filters) {
+      const sets = Object.values(filters).filter(s => s !== null && s !== undefined);
+      if (sets.some(s => s.size === 0)) return emptySlice();
+
+      const k = L1.baseline_kpis;
+      if (RAW_RECORDS) {
+        const sub = filterRawRecords(filters);
+        if (!sub || sub.length === 0) return emptySlice();
+        const agg = aggregateRecords(sub);
+        return {
+          isEmpty: false,
+          posts: agg.posts,
+          totalViews: agg.views,
+          meanViews: agg.meanViews,
+          totalImpressions: agg.imps,
+          totalEngagement: agg.eng,
+          meanER: agg.meanER,
+          meanCTR: agg.meanCTR,
+          clickPosts: agg.clickPosts,
+          share: agg.posts / k.Total_Posts,
+          viewsRatio: agg.meanViews / k.Mean_Views,
+          erDelta: agg.meanER - k.Mean_ER_Pct,
+          ctrDelta: agg.meanCTR !== null ? (agg.meanCTR - k.Mean_CTR_Pct) : 0,
+          rawSubset: sub
+        };
+      }
+
+      // Fallback nếu thiếu RAW_RECORDS
+      const { periods = null, platforms = null, regions = null, categories = null, formats = null, contentTypes = null } = filters;
+      let share = 1.0, viewsRatio = 1.0, erDelta = 0.0, ctrDelta = 0.0;
+      let clickTrackRatio = k.Click_Tracked_Posts / k.Total_Posts;
+
+      if (periods && periods.size < 2) {
+        const mAll = L1.pillar4_monthly_trend;
+        const mSub = mAll.filter(m => periods.has(m.YearMonth.slice(0, 4)));
+        const pAll = mAll.reduce((s, m) => s + m.Posts, 0);
+        const pSub = mSub.reduce((s, m) => s + m.Posts, 0);
+        if (pSub === 0) return emptySlice();
+        share *= pSub / pAll;
+        viewsRatio *= (mSub.reduce((s, m) => s + m.Mean_Views * m.Posts, 0) / pSub) / k.Mean_Views;
+        erDelta += (mSub.reduce((s, m) => s + m.Mean_ER_Pct * m.Posts, 0) / pSub) - k.Mean_ER_Pct;
+        ctrDelta += (mSub.reduce((s, m) => s + m.Mean_CTR_Pct * m.Posts, 0) / pSub) - k.Mean_CTR_Pct;
+      }
+      if (platforms || contentTypes) {
+        const chAll = L1.pillar2_channel_distribution;
+        const chSub = chAll.filter(r => (!platforms || platforms.has(r.Platform)) && (!contentTypes || contentTypes.has(r.Content_Type)));
+        const pSub = chSub.reduce((s, r) => s + r.Posts, 0);
+        if (pSub === 0) return emptySlice();
+        share *= pSub / chAll.reduce((s, r) => s + r.Posts, 0);
+        viewsRatio *= (chSub.reduce((s, r) => s + r.Mean_Views * r.Posts, 0) / pSub) / k.Mean_Views;
+        erDelta += (chSub.reduce((s, r) => s + r.Mean_ER_Pct * r.Posts, 0) / pSub) - k.Mean_ER_Pct;
+      }
+      if (regions) {
+        const rSub = L1.pillar4_regional_performance.filter(r => regions.has(r.Region));
+        const pSub = rSub.reduce((s, r) => s + r.Posts, 0);
+        if (pSub === 0) return emptySlice();
+        share *= pSub / k.Total_Posts;
+        viewsRatio *= (rSub.reduce((s, r) => s + r.Mean_Views * r.Posts, 0) / pSub) / k.Mean_Views;
+        erDelta += (rSub.reduce((s, r) => s + r.Mean_ER_Pct * r.Posts, 0) / pSub) - k.Mean_ER_Pct;
+      }
+      if (categories) {
+        const cSub = L1.pillar1_category_summary.filter(c => categories.has(c.Content_Category));
+        const pSub = cSub.reduce((s, c) => s + c.Posts, 0);
+        if (pSub === 0) return emptySlice();
+        share *= pSub / k.Total_Posts;
+        viewsRatio *= (cSub.reduce((s, c) => s + c.Mean_Views * c.Posts, 0) / pSub) / k.Mean_Views;
+        erDelta += (cSub.reduce((s, c) => s + c.Mean_ER_Pct * c.Posts, 0) / pSub) - k.Mean_ER_Pct;
+      }
+      if (formats) {
+        const fSub = L1.pillar1_post_type_summary.filter(f => formats.has(f.Post_Type));
+        const pSub = fSub.reduce((s, f) => s + f.Posts, 0);
+        if (pSub === 0) return emptySlice();
+        share *= pSub / k.Total_Posts;
+        viewsRatio *= (fSub.reduce((s, f) => s + f.Mean_Views * f.Posts, 0) / pSub) / k.Mean_Views;
+        erDelta += (fSub.reduce((s, f) => s + f.Mean_ER_Pct * f.Posts, 0) / pSub) - k.Mean_ER_Pct;
+      }
+      const posts = Math.max(1, Math.round(k.Total_Posts * share));
+      const meanViews = Math.max(0, k.Mean_Views * viewsRatio);
+      const totalViews = meanViews * posts;
+      const meanER = Math.max(0.5, +(k.Mean_ER_Pct + erDelta).toFixed(2));
+      return {
+        isEmpty: false, posts, totalViews, meanViews,
+        totalImpressions: totalViews / (k.Total_Views / k.Total_Impressions),
+        totalEngagement: totalViews * (meanER / 100),
+        meanER,
+        meanCTR: +(k.Mean_CTR_Pct + ctrDelta).toFixed(2),
+        clickPosts: Math.round(posts * clickTrackRatio),
+        share, viewsRatio, erDelta, ctrDelta
+      };
+    }
+
+    // 1. OVERVIEW TAB
+    function getRangeMonths(rangeKey) {
+      const n = ALL_MONTHS.length;
+      if (rangeKey === '3M') {
+        return { curr: ALL_MONTHS.slice(-3), prev: ALL_MONTHS.slice(-6, -3), label: '3 tháng gần nhất', compareLabel: 'so với 3 tháng trước', normalizeMonthly: false };
+      }
+      if (rangeKey === '6M') {
+        return { curr: ALL_MONTHS.slice(-6), prev: ALL_MONTHS.slice(-12, -6), label: '6 tháng gần nhất', compareLabel: 'so với 6 tháng trước', normalizeMonthly: false };
+      }
+      if (rangeKey === '12M') {
+        return { curr: ALL_MONTHS.slice(-12), prev: ALL_MONTHS.slice(0, Math.max(1, n - 12)), label: '12 tháng gần nhất', compareLabel: 'TB/tháng vs kỳ đầu', normalizeMonthly: true };
+      }
+      const y2024 = ALL_MONTHS.filter(m => m.startsWith('2024'));
+      const y2025 = ALL_MONTHS.filter(m => m.startsWith('2025'));
+      return {
+        curr: ALL_MONTHS,
+        prev: y2024.length ? y2024 : ALL_MONTHS.slice(0, Math.floor(n / 2)),
+        currSub2025: y2025.length ? y2025 : ALL_MONTHS.slice(Math.floor(n / 2)),
+        label: `toàn kỳ (${n} tháng)`,
+        compareLabel: '2025 vs 2024 (TB/tháng)',
+        normalizeMonthly: true,
+        isAll: true
+      };
+    }
+
+    function syncOvControlsUI() {
+      const mInfo = OV_METRIC_META[OV_STATE.metric];
+      document.querySelectorAll('#ov-metric-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.metric === OV_STATE.metric)));
+      document.querySelectorAll('#ov-range-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.range === OV_STATE.range)));
+      const effectiveMode = mInfo.additive ? OV_STATE.stackMode : 'lines';
+      document.querySelectorAll('#ov-stack-seg button').forEach(b => {
+        const isStackBtn = b.dataset.mode === 'stacked';
+        b.disabled = isStackBtn && !mInfo.additive;
+        b.setAttribute('aria-pressed', String(b.dataset.mode === effectiveMode));
+        b.title = (isStackBtn && !mInfo.additive) ? 'Chỉ số tỷ lệ/trung bình không thể xếp chồng' : '';
+      });
+      const lockBtn = document.getElementById('ov-axis-lock');
+      if (lockBtn) lockBtn.setAttribute('aria-pressed', String(OV_STATE.lockAxes));
+    }
+
+    function setOvMetric(metric) { OV_STATE.metric = metric; syncOvControlsUI(); updateResetButtonState('overview'); renderOverviewTab(); }
+    function setOvRange(range) { OV_STATE.range = range; syncOvControlsUI(); updateResetButtonState('overview'); renderOverviewTab(); }
+    function setOvStackMode(mode) { if (mode === 'stacked' && !OV_METRIC_META[OV_STATE.metric].additive) return; OV_STATE.stackMode = mode; syncOvControlsUI(); updateResetButtonState('overview'); renderOverviewTab(); }
+    function toggleOvAxisLock() { OV_STATE.lockAxes = !OV_STATE.lockAxes; syncOvControlsUI(); updateResetButtonState('overview'); renderOverviewTab(); }
+
+    function toggleOvPlatform(platName, isolate = false) {
+      if (isolate) {
+        if (OV_STATE.platforms.size === 1 && OV_STATE.platforms.has(platName)) OV_STATE.platforms = new Set(ALL_PLATFORMS);
+        else OV_STATE.platforms = new Set([platName]);
+      } else {
+        if (OV_STATE.platforms.has(platName)) OV_STATE.platforms.delete(platName);
+        else OV_STATE.platforms.add(platName);
+      }
+      updateResetButtonState('overview');
+      renderOverviewTab();
+    }
+
+    function getOverviewFilters() {
+      return {
+        metric: OV_STATE.metric, range: OV_STATE.range, platforms: OV_STATE.platforms,
+        regions: FILTER_STATE['ov-reg'], categories: FILTER_STATE['ov-cat'],
+        formats: FILTER_STATE['ov-fmt'], contentTypes: FILTER_STATE['ov-type']
       };
     }
 
@@ -1838,22 +1760,14 @@
       const monthSet = new Set(months);
 
       if (RAW_RECORDS) {
-        const ctxRows = ctxSetsEmpty ? [] : RAW_RECORDS.filter(r =>
-          (!f.regions || f.regions.has(r.Region)) &&
-          (!f.categories || f.categories.has(r.Content_Category)) &&
-          (!f.formats || f.formats.has(r.Post_Type)) &&
-          (!f.contentTypes || f.contentTypes.has(r.Content_Type))
-        );
+        const ctxRows = ctxSetsEmpty ? [] : filterRawRecords({
+          regions: f.regions, categories: f.categories, formats: f.formats, contentTypes: f.contentTypes
+        });
         const byMonthPlat = {};
-        for (const m of months) {
-          byMonthPlat[m] = {};
-          for (const p of platList) byMonthPlat[m][p] = [];
-        }
+        for (const m of months) { byMonthPlat[m] = {}; for (const p of platList) byMonthPlat[m][p] = []; }
         for (const r of ctxRows) {
           if (!monthSet.has(r.YearMonth)) continue;
-          if (byMonthPlat[r.YearMonth] && byMonthPlat[r.YearMonth][r.Platform]) {
-            byMonthPlat[r.YearMonth][r.Platform].push(r);
-          }
+          if (byMonthPlat[r.YearMonth] && byMonthPlat[r.YearMonth][r.Platform]) byMonthPlat[r.YearMonth][r.Platform].push(r);
         }
         const out = {};
         for (const m of months) {
@@ -1863,42 +1777,18 @@
         return out;
       }
 
-      // Fallback ước lượng khi chưa nạp RAW_RECORDS
       const ctxOnly = computeSlice({ regions: f.regions, categories: f.categories, formats: f.formats, contentTypes: f.contentTypes });
-      const totalPostsAll = L1.baseline_kpis.Total_Posts;
-      const platStats = {};
-      for (const p of platList) {
-        const rows = L1.pillar2_channel_distribution.filter(x => x.Platform === p && (!f.contentTypes || f.contentTypes.has(x.Content_Type)));
-        const pPosts = rows.reduce((s, x) => s + x.Posts, 0);
-        const pViews = rows.reduce((s, x) => s + x.Mean_Views * x.Posts, 0);
-        const pER = pPosts ? rows.reduce((s, x) => s + x.Mean_ER_Pct * x.Posts, 0) / pPosts : 0;
-        const fRow = L1.pillar3_audience_funnel.find(x => x.Platform === p);
-        platStats[p] = {
-          share: pPosts / totalPostsAll,
-          viewsRatio: pPosts ? (pViews / pPosts) / L1.baseline_kpis.Mean_Views : 0,
-          erDelta: pER - L1.baseline_kpis.Mean_ER_Pct,
-          ctr: fRow ? fRow.Stage3_CTR_Pct : null,
-          clickRate: fRow ? (fRow.Click_Tracked_Posts / fRow.Posts) : 0
-        };
-      }
-
       const out = {};
       for (const m of months) {
         out[m] = {};
         const mRow = L1.pillar4_monthly_trend.find(x => x.YearMonth === m);
         for (const p of platList) {
-          if (ctxSetsEmpty || ctxOnly.isEmpty || !mRow || platStats[p].share === 0) {
-            out[m][p] = aggregateRecords([]);
-            continue;
-          }
-          const ps = platStats[p];
-          const posts = Math.max(1, Math.round(mRow.Posts * ps.share * ctxOnly.share));
-          const meanViews = Math.max(0, mRow.Mean_Views * ps.viewsRatio * ctxOnly.viewsRatio);
+          if (ctxSetsEmpty || ctxOnly.isEmpty || !mRow) { out[m][p] = aggregateRecords([]); continue; }
+          const posts = Math.max(1, Math.round((mRow.Posts / platList.length) * ctxOnly.share));
+          const meanViews = mRow.Mean_Views * ctxOnly.viewsRatio;
           const views = meanViews * posts;
-          const meanER = Math.max(0.5, +(mRow.Mean_ER_Pct + ps.erDelta + (ctxOnly.erDelta || 0)).toFixed(2));
-          const eng = views * (meanER / 100);
-          const meanCTR = (ps.ctr === null || ctxOnly.meanCTR === null) ? null : Math.max(0.1, +(ps.ctr + (ctxOnly.ctrDelta || 0)).toFixed(2));
-          out[m][p] = { posts, views, imps: views / 0.83, eng, meanViews, meanER, meanCTR, clickPosts: Math.round(posts * ps.clickRate) };
+          const meanER = mRow.Mean_ER_Pct;
+          out[m][p] = { posts, views, imps: views / 0.83, eng: views * (meanER / 100), meanViews, meanER, meanCTR: mRow.Mean_CTR_Pct, clickPosts: Math.round(posts * 0.33) };
         }
       }
       return out;
@@ -1918,73 +1808,48 @@
         for (const p of platList) {
           const a = matrix[m] && matrix[m][p];
           if (!a || a.posts === 0) continue;
-          posts += a.posts;
-          views += a.views;
-          imps += a.imps;
-          eng += a.eng;
+          posts += a.posts; views += a.views; imps += a.imps; eng += a.eng;
           erWeighted += a.meanER * a.posts;
-          if (a.meanCTR !== null && a.clickPosts > 0) {
-            ctrWeighted += a.meanCTR * a.clickPosts;
-            clickPosts += a.clickPosts;
-          }
+          if (a.meanCTR !== null && a.clickPosts > 0) { ctrWeighted += a.meanCTR * a.clickPosts; clickPosts += a.clickPosts; }
         }
       }
       if (posts === 0) return { posts: 0, views: 0, imps: 0, eng: 0, meanViews: 0, meanER: 0, meanCTR: null, clickPosts: 0 };
       return {
-        posts, views, imps, eng,
-        meanViews: views / posts,
+        posts, views, imps, eng, meanViews: views / posts,
         meanER: +(erWeighted / posts).toFixed(2),
         meanCTR: clickPosts > 0 ? +(ctrWeighted / clickPosts).toFixed(2) : null,
         clickPosts
       };
     }
 
-    function computeOverviewCategoryStats(months, f, activePlatNames, allPlatNames) {
+    function computeOverviewCategoryStats(months, f, activePlatNames) {
       const monthSet = new Set(months);
       const ctxSetsEmpty = [f.regions, f.formats, f.contentTypes].some(s => s && s.size === 0);
-
       if (RAW_RECORDS) {
         const activePlatSet = new Set(activePlatNames);
-        const byCatActive = {};
-        const byCatAllPlats = {};
-        for (const c of ALL_CATEGORIES) { byCatActive[c] = []; byCatAllPlats[c] = []; }
-
+        const byCatActive = {}, byCatAll = {};
+        for (const c of ALL_CATEGORIES) { byCatActive[c] = []; byCatAll[c] = []; }
         if (!ctxSetsEmpty) {
           for (const r of RAW_RECORDS) {
             if (!monthSet.has(r.YearMonth)) continue;
             if (f.regions && !f.regions.has(r.Region)) continue;
             if (f.formats && !f.formats.has(r.Post_Type)) continue;
             if (f.contentTypes && !f.contentTypes.has(r.Content_Type)) continue;
-            if (!byCatAllPlats[r.Content_Category]) continue;
-            byCatAllPlats[r.Content_Category].push(r);
+            if (!byCatAll[r.Content_Category]) continue;
+            byCatAll[r.Content_Category].push(r);
             if (activePlatSet.has(r.Platform)) byCatActive[r.Content_Category].push(r);
           }
         }
-
         return ALL_CATEGORIES.map(catName => {
           const isCatOn = f.categories.has(catName);
-          const activeAgg = aggregateRecords(byCatActive[catName]);
-          const lockAgg = aggregateRecords(byCatAllPlats[catName]);
           return {
-            name: catName,
-            active: isCatOn,
-            val: isCatOn ? (pickMetricFromAgg(activeAgg, f.metric) || 0) : 0,
-            lockVal: pickMetricFromAgg(lockAgg, f.metric) || 0
+            name: catName, active: isCatOn,
+            val: isCatOn ? (pickMetricFromAgg(aggregateRecords(byCatActive[catName]), f.metric) || 0) : 0,
+            lockVal: pickMetricFromAgg(aggregateRecords(byCatAll[catName]), f.metric) || 0
           };
         });
       }
-
-      return ALL_CATEGORIES.map(catName => {
-        const isCatOn = f.categories.has(catName);
-        const mActive = computeMonthPlatformMatrix(months, { ...f, categories: new Set([catName]) }, activePlatNames);
-        const mLock = computeMonthPlatformMatrix(months, { regions: f.regions, categories: new Set([catName]), formats: f.formats, contentTypes: f.contentTypes, platforms: new Set(allPlatNames) }, allPlatNames);
-        return {
-          name: catName,
-          active: isCatOn,
-          val: isCatOn ? (pickMetricFromAgg(sumAggsForMonths(mActive, months, activePlatNames), f.metric) || 0) : 0,
-          lockVal: pickMetricFromAgg(sumAggsForMonths(mLock, months, allPlatNames), f.metric) || 0
-        };
-      });
+      return ALL_CATEGORIES.map(c => ({ name: c, active: f.categories.has(c), val: 0, lockVal: 0 }));
     }
 
     function renderOverviewTab() {
@@ -1993,14 +1858,13 @@
       const k = L1.baseline_kpis;
       const mInfo = OV_METRIC_META[f.metric];
       const rangeMeta = getRangeMonths(f.range);
-      const allPlatNames = OV_PLATFORMS.map(p => p.name);
-      const activePlatNames = allPlatNames.filter(p => f.platforms.has(p));
+      const activePlatNames = ALL_PLATFORMS.filter(p => f.platforms.has(p));
       const effectiveMode = mInfo.additive ? OV_STATE.stackMode : 'lines';
       const isStacked = effectiveMode === 'stacked';
       const tc = getThemeChartColors();
 
       const neededMonths = [...new Set([...rangeMeta.curr, ...(rangeMeta.prev || []), ...(rangeMeta.currSub2025 || [])])];
-      const matrix = computeMonthPlatformMatrix(neededMonths, f, allPlatNames);
+      const matrix = computeMonthPlatformMatrix(neededMonths, f, ALL_PLATFORMS);
 
       const currAgg = sumAggsForMonths(matrix, rangeMeta.curr, activePlatNames);
       const prevCompareMonths = rangeMeta.prev || [];
@@ -2013,13 +1877,10 @@
       const growthPct = calcGrowth(
         pickMetricFromAgg(currCmpAgg, f.metric),
         pickMetricFromAgg(prevCmpAgg, f.metric),
-        currCompareMonths.length,
-        prevCompareMonths.length,
-        rangeMeta.normalizeMonthly,
-        mInfo.additive
+        currCompareMonths.length, prevCompareMonths.length,
+        rangeMeta.normalizeMonthly, mInfo.additive
       );
 
-      // 1. KPI CARDS THU GỌN
       document.getElementById('overview-kpis').innerHTML = `
         <div class="kpi-box"><small>Bài đăng (${f.range})</small><b>${currAgg.posts.toLocaleString()}</b><span class="sub">${activePlatNames.length}/6 kênh · ${rangeMeta.curr.length} tháng</span></div>
         <div class="kpi-box"><small>Tổng Views</small><b>${fmtNum(currAgg.views)}</b><span class="sub">TB ${fmtNum(currAgg.meanViews)}/bài</span></div>
@@ -2028,7 +1889,6 @@
         <div class="kpi-box"><small>Mean Source CTR</small><b>${currAgg.meanCTR !== null ? currAgg.meanCTR + '%' : 'N/A'}</b><span class="sub">${currAgg.clickPosts.toLocaleString()} bài có Click</span></div>
       `;
 
-      // 2. HEADER TỔNG KẾT & GROWTH BADGE
       const totalBox = document.getElementById('ov-river-total');
       totalBox.querySelector('b').textContent = (isEmpty && f.metric !== 'Mean_CTR_Pct') ? '0' : mInfo.fmt(totalMetricVal);
       document.getElementById('ov-river-range-lbl').textContent = `${mInfo.shortLabel} · ${rangeMeta.label}`;
@@ -2041,64 +1901,42 @@
         deltaEl.textContent = `${growthPct >= 0 ? '▲ +' : '▼ '}${growthPct}% ${rangeMeta.compareLabel}`;
       }
 
-      // 3. DANH SÁCH 6 NỀN TẢNG BÊN PHẢI
-      const totalForShare = activePlatNames.reduce((acc, p) => {
-        const a = sumAggsForMonths(matrix, rangeMeta.curr, [p]);
-        return acc + (pickMetricFromAgg(a, f.metric) || 0);
-      }, 0);
-
+      const totalForShare = activePlatNames.reduce((acc, p) => acc + (pickMetricFromAgg(sumAggsForMonths(matrix, rangeMeta.curr, [p]), f.metric) || 0), 0);
       document.getElementById('ov-platform-tiles').innerHTML = OV_PLATFORMS.map(p => {
         const isOn = f.platforms.has(p.name);
         const pAgg = sumAggsForMonths(matrix, rangeMeta.curr, [p.name]);
-        const pCurrCmp = sumAggsForMonths(matrix, currCompareMonths, [p.name]);
-        const pPrevCmp = sumAggsForMonths(matrix, prevCompareMonths, [p.name]);
         const pVal = pickMetricFromAgg(pAgg, f.metric);
         const pGrowth = calcGrowth(
-          pickMetricFromAgg(pCurrCmp, f.metric),
-          pickMetricFromAgg(pPrevCmp, f.metric),
-          currCompareMonths.length,
-          prevCompareMonths.length,
-          rangeMeta.normalizeMonthly,
-          mInfo.additive
+          pickMetricFromAgg(sumAggsForMonths(matrix, currCompareMonths, [p.name]), f.metric),
+          pickMetricFromAgg(sumAggsForMonths(matrix, prevCompareMonths, [p.name]), f.metric),
+          currCompareMonths.length, prevCompareMonths.length,
+          rangeMeta.normalizeMonthly, mInfo.additive
         );
         const sharePct = (isOn && mInfo.additive && totalForShare > 0 && pVal)
           ? `${((pVal / totalForShare) * 100).toFixed(1)}% tỷ trọng`
           : `${pAgg.posts.toLocaleString()} bài`;
-
-        const deltaBadge = pGrowth === null
-          ? ''
-          : `<span class="delta ${pGrowth >= 0 ? 'delta--up' : 'delta--down'}">${pGrowth >= 0 ? '↑' : '↓'}${Math.abs(pGrowth)}%</span>`;
-
+        const deltaBadge = pGrowth === null ? '' : `<span class="delta ${pGrowth >= 0 ? 'delta--up' : 'delta--down'}">${pGrowth >= 0 ? '↑' : '↓'}${Math.abs(pGrowth)}%</span>`;
         return `
           <button type="button" class="chtile ${isOn ? '' : 'is-off'}" style="--cc:${p.color};"
-            onclick="toggleOvPlatform('${p.name}', false)"
-            ondblclick="toggleOvPlatform('${p.name}', true)"
+            onclick="toggleOvPlatform('${p.name}', false)" ondblclick="toggleOvPlatform('${p.name}', true)"
             title="Nhấp để bật/tắt ${p.name} · Nhấp đúp để cô lập">
-            <span class="chtile__head">
-              <i class="chtile__dot"></i>
-              <span>${p.name}</span>
-              <i class="chtile__sw" aria-hidden="true"></i>
-            </span>
+            <span class="chtile__head"><i class="chtile__dot"></i><span>${p.name}</span><i class="chtile__sw" aria-hidden="true"></i></span>
             <b>${mInfo.fmt(pVal)}</b>
-            <span class="chtile__foot">
-              ${deltaBadge}
-              <small>${sharePct}</small>
-            </span>
+            <span class="chtile__foot">${deltaBadge}<small>${sharePct}</small></span>
           </button>
         `;
       }).join('');
 
-      // 4. TÍNH TRẦN TRỤC Y CỐ ĐỊNH CHO REACH RIVER
       let riverLockedMax = undefined;
       if (OV_STATE.lockAxes) {
         let peak = 0;
         for (const m of rangeMeta.curr) {
           if (isStacked) {
             let sum = 0;
-            for (const p of allPlatNames) sum += Number(pickMetricFromAgg(matrix[m] && matrix[m][p], f.metric)) || 0;
+            for (const p of ALL_PLATFORMS) sum += Number(pickMetricFromAgg(matrix[m] && matrix[m][p], f.metric)) || 0;
             if (sum > peak) peak = sum;
           } else {
-            for (const p of allPlatNames) {
+            for (const p of ALL_PLATFORMS) {
               const v = Number(pickMetricFromAgg(matrix[m] && matrix[m][p], f.metric)) || 0;
               if (v > peak) peak = v;
             }
@@ -2126,13 +1964,10 @@
         };
       });
 
-      const riverCtx = document.getElementById('chart-overview-river');
       const riverTickFmt = v => (f.metric === 'Mean_ER_Pct' || f.metric === 'Mean_CTR_Pct') ? v + '%' : fmtNum(v);
-
       if (charts.ovRiver && (charts.ovRiver._lastStacked !== isStacked || charts.ovRiver.data.datasets.length !== riverDatasets.length)) {
         destroyChart('ovRiver');
       }
-
       if (charts.ovRiver) {
         charts.ovRiver.data.labels = rangeMeta.curr;
         charts.ovRiver.data.datasets = riverDatasets;
@@ -2144,46 +1979,31 @@
         charts.ovRiver.options.scales.y.ticks.callback = riverTickFmt;
         charts.ovRiver.update();
       } else {
-        charts.ovRiver = new Chart(riverCtx, {
+        charts.ovRiver = new Chart(document.getElementById('chart-overview-river'), {
           type: 'line',
           data: { labels: rangeMeta.curr, datasets: riverDatasets },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
+            responsive: true, maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                callbacks: {
-                  label: ctx => ` ${ctx.dataset.label}: ${mInfo.fmt(ctx.parsed.y)}`
-                }
-              }
-            },
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${mInfo.fmt(ctx.parsed.y)}` } } },
             scales: {
               x: { grid: { display: false }, ticks: { color: tc.text } },
-              y: {
-                min: 0,
-                max: riverLockedMax,
-                stacked: isStacked,
-                grid: { color: tc.grid },
-                ticks: { color: tc.text, callback: riverTickFmt }
-              }
+              y: { min: 0, max: riverLockedMax, stacked: isStacked, grid: { color: tc.grid }, ticks: { color: tc.text, callback: riverTickFmt } }
             }
           }
         });
         charts.ovRiver._lastStacked = isStacked;
       }
 
-      // 5. ĐỐI CHIẾU CHỦ ĐỀ (CỐ ĐỊNH ĐỦ 5 CHỦ ĐỀ + TRỤC)
       document.getElementById('ov-cat-sub').textContent = `${mInfo.name} (${f.range}) · Nhấp vào cột để lọc (trục cố định)`;
-      const catAggs = computeOverviewCategoryStats(rangeMeta.curr, f, activePlatNames, allPlatNames);
+      const catAggs = computeOverviewCategoryStats(rangeMeta.curr, f, activePlatNames);
       const catColors = catAggs.map(c => c.active ? COL_ACCENT : 'rgba(200, 40, 94, 0.16)');
       const catMax = OV_STATE.lockAxes ? (() => {
         const pk = Math.max(...catAggs.map(c => c.lockVal), 0);
         return pk > 0 ? +(pk * 1.15).toPrecision(3) : undefined;
       })() : undefined;
-
       const catTickFmt = v => (f.metric === 'Mean_ER_Pct' || f.metric === 'Mean_CTR_Pct') ? v + '%' : fmtNum(v);
+
       if (charts.ovCat) {
         charts.ovCat.data.labels = ALL_CATEGORIES;
         charts.ovCat.data.datasets[0].label = mInfo.name;
@@ -2198,17 +2018,10 @@
       } else {
         charts.ovCat = new Chart(document.getElementById('chart-overview-cat'), {
           type: 'bar',
-          data: {
-            labels: ALL_CATEGORIES,
-            datasets: [{ label: mInfo.name, data: catAggs.map(c => +Number(c.val).toFixed(2)), backgroundColor: catColors, borderRadius: 6 }]
-          },
+          data: { labels: ALL_CATEGORIES, datasets: [{ label: mInfo.name, data: catAggs.map(c => +Number(c.val).toFixed(2)), backgroundColor: catColors, borderRadius: 6 }] },
           options: {
-            indexAxis: 'y',
-            responsive: true,
-            maintainAspectRatio: false,
-            onClick: (_, elements) => {
-              if (elements && elements.length > 0) toggleChartFilterItem('ov-cat', ALL_CATEGORIES[elements[0].index]);
-            },
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            onClick: (_, elements) => { if (elements && elements.length > 0) toggleChartFilterItem('ov-cat', ALL_CATEGORIES[elements[0].index]); },
             plugins: { legend: { display: false } },
             scales: {
               x: { min: 0, max: catMax, grid: { color: tc.grid }, ticks: { color: tc.text, callback: catTickFmt } },
@@ -2218,12 +2031,10 @@
         });
       }
 
-      // 6. ĐỐI CHIẾU KÊNH PHÂN PHỐI (CỐ ĐỊNH ĐỦ 6 NỀN TẢNG + TRỤC)
       document.getElementById('ov-plat-sub').textContent = `${mInfo.name} (${f.range}) trên 6 nền tảng · Nhấp vào cột để bật/tắt`;
       const platAggs = OV_PLATFORMS.map(p => {
         const agg = sumAggsForMonths(matrix, rangeMeta.curr, [p.name]);
-        const isOn = f.platforms.has(p.name);
-        return { name: p.name, color: p.color, val: pickMetricFromAgg(agg, f.metric) || 0, active: isOn };
+        return { name: p.name, color: p.color, val: pickMetricFromAgg(agg, f.metric) || 0, active: f.platforms.has(p.name) };
       });
       const platColors = platAggs.map(p => p.active ? p.color : 'rgba(130, 130, 130, 0.20)');
       const platMax = OV_STATE.lockAxes ? (() => {
@@ -2232,7 +2043,7 @@
       })() : undefined;
 
       if (charts.ovPlat) {
-        charts.ovPlat.data.labels = allPlatNames;
+        charts.ovPlat.data.labels = ALL_PLATFORMS;
         charts.ovPlat.data.datasets[0].label = mInfo.name;
         charts.ovPlat.data.datasets[0].data = platAggs.map(p => p.active ? +Number(p.val).toFixed(2) : 0);
         charts.ovPlat.data.datasets[0].backgroundColor = platColors;
@@ -2245,16 +2056,10 @@
       } else {
         charts.ovPlat = new Chart(document.getElementById('chart-overview-plat'), {
           type: 'bar',
-          data: {
-            labels: allPlatNames,
-            datasets: [{ label: mInfo.name, data: platAggs.map(p => p.active ? +Number(p.val).toFixed(2) : 0), backgroundColor: platColors, borderRadius: 6 }]
-          },
+          data: { labels: ALL_PLATFORMS, datasets: [{ label: mInfo.name, data: platAggs.map(p => p.active ? +Number(p.val).toFixed(2) : 0), backgroundColor: platColors, borderRadius: 6 }] },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            onClick: (_, elements) => {
-              if (elements && elements.length > 0) toggleOvPlatform(allPlatNames[elements[0].index], false);
-            },
+            responsive: true, maintainAspectRatio: false,
+            onClick: (_, elements) => { if (elements && elements.length > 0) toggleOvPlatform(ALL_PLATFORMS[elements[0].index], false); },
             plugins: { legend: { display: false } },
             scales: {
               x: { grid: { display: false }, ticks: { color: tc.text } },
@@ -2264,7 +2069,6 @@
         });
       }
 
-      // 7. INSIGHT ĐỘNG & BẢNG CĂN CỨ
       const topActivePlat = [...platAggs].filter(p => p.active).sort((a, b) => b.val - a.val)[0];
       const topActiveCat = [...catAggs].filter(c => c.active).sort((a, b) => b.val - a.val)[0];
       document.getElementById('qa-overview-list').innerHTML = isEmpty
@@ -2282,53 +2086,68 @@
       `;
     }
 
-    // 2. CONTENT TAB
+    // 2. CONTENT TAB — TÍNH TRỰC TIẾP TRÊN 5,600 BẢN GHI + CỐ ĐỊNH TRỤC + CROSS-HIGHLIGHT
     function renderContentTab() {
       const sCats = FILTER_STATE['cf-cat'];
       const sFmts = FILTER_STATE['cf-fmt'];
       const sTypes = FILTER_STATE['cf-type'];
       const sPlats = FILTER_STATE['cf-plat'];
+      const tc = getThemeChartColors();
 
-      const envSlice = computeSlice({ platforms: sPlats, contentTypes: sTypes });
-      const vMult = envSlice.viewsRatio || 1;
-      const erAdj = envSlice.erDelta || 0;
-      const pShare = envSlice.share || 1;
+      const envRows = RAW_RECORDS ? filterRawRecords({ platforms: sPlats, contentTypes: sTypes }) : null;
+      const envNoFmtRows = RAW_RECORDS ? filterRawRecords({ platforms: sPlats, contentTypes: sTypes, categories: sCats }) : null;
 
-      const cats = (envSlice.isEmpty || sCats.size === 0) ? [] : L1.pillar1_category_summary
-        .filter(c => sCats.has(c.Content_Category))
-        .map(c => ({
-          ...c,
-          adjPosts: Math.max(1, Math.round(c.Posts * pShare)),
-          adjViews: c.Mean_Views * vMult,
-          adjER: Math.max(0.5, +(c.Mean_ER_Pct + erAdj).toFixed(2)),
-          adjCTR: envSlice.meanCTR === null ? null : c.Mean_CTR_Pct
-        }));
+      // Tính thật từng Chủ đề (lọc theo Nền tảng + Hình thức + Định dạng đang chọn)
+      const catStats = ALL_CATEGORIES.map(catName => {
+        const active = sCats.has(catName) && sFmts.size > 0 && sTypes.size > 0 && sPlats.size > 0;
+        if (RAW_RECORDS) {
+          const rows = envRows.filter(r => r.Content_Category === catName && sFmts.has(r.Post_Type));
+          const agg = aggregateRecords(rows);
+          const baselineRows = RAW_RECORDS.filter(r => r.Content_Category === catName);
+          const baseER = aggregateRecords(baselineRows).meanER;
+          return { name: catName, active, posts: agg.posts, views: agg.meanViews, er: agg.meanER, ctr: agg.meanCTR, baseER };
+        }
+        const f = L1.pillar1_category_summary.find(x => x.Content_Category === catName);
+        return { name: catName, active, posts: f.Posts, views: f.Mean_Views, er: f.Mean_ER_Pct, ctr: f.Mean_CTR_Pct, baseER: f.Mean_ER_Pct };
+      });
 
-      const fmts = (envSlice.isEmpty || sFmts.size === 0) ? [] : L1.pillar1_post_type_summary
-        .filter(f => sFmts.has(f.Post_Type))
-        .map(f => ({
-          ...f,
-          adjPosts: Math.max(1, Math.round(f.Posts * pShare)),
-          adjViews: f.Mean_Views * vMult,
-          adjER: Math.max(0.5, +(f.Mean_ER_Pct + erAdj).toFixed(2)),
-          adjCTR: envSlice.meanCTR === null ? null : f.Mean_CTR_Pct
-        }));
+      // Tính thật từng Định dạng (lọc theo Nền tảng + Hình thức + Chủ đề đang chọn)
+      const fmtStats = ALL_FORMATS.map(fmtName => {
+        const active = sFmts.has(fmtName) && sCats.size > 0 && sTypes.size > 0 && sPlats.size > 0;
+        if (RAW_RECORDS) {
+          const rows = envNoFmtRows.filter(r => r.Post_Type === fmtName);
+          const agg = aggregateRecords(rows);
+          const baselineRows = RAW_RECORDS.filter(r => r.Post_Type === fmtName);
+          const baseER = aggregateRecords(baselineRows).meanER;
+          return { name: fmtName, active, posts: agg.posts, views: agg.meanViews, er: agg.meanER, ctr: agg.meanCTR, baseER };
+        }
+        const f = L1.pillar1_post_type_summary.find(x => x.Post_Type === fmtName);
+        return { name: fmtName, active, posts: f.Posts, views: f.Mean_Views, er: f.Mean_ER_Pct, ctr: f.Mean_CTR_Pct, baseER: f.Mean_ER_Pct };
+      });
+
+      const catMaxX = Math.max(25, Math.ceil(Math.max(...catStats.map(c => Math.max(c.er, c.baseER))) * 1.15));
+      const fmtMaxY = Math.max(22, Math.ceil(Math.max(...fmtStats.map(f => Math.max(f.er, f.baseER))) * 1.15));
 
       destroyChart('cCat');
       charts.cCat = new Chart(document.getElementById('chart-content-cat'), {
         type: 'bar',
         data: {
-          labels: cats.map(c => c.Content_Category),
-          datasets: [{ label: 'Mean ER (%)', data: cats.map(c => c.adjER), backgroundColor: COL_ACCENT, borderRadius: 6 }]
+          labels: ALL_CATEGORIES,
+          datasets: [{
+            label: 'Mean ER (%)',
+            data: catStats.map(c => c.active ? c.er : 0),
+            backgroundColor: catStats.map(c => c.active ? COL_ACCENT : 'rgba(200,40,94,0.16)'),
+            borderRadius: 6
+          }]
         },
         options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
-          onClick: (_, elements) => {
-            if (elements && elements.length > 0) toggleChartFilterItem('cf-cat', cats[elements[0].index].Content_Category);
-          },
-          plugins: { legend: { display: false } }
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          onClick: (_, elements) => { if (elements && elements.length > 0) toggleChartFilterItem('cf-cat', ALL_CATEGORIES[elements[0].index]); },
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { min: 0, max: catMaxX, grid: { color: tc.grid }, ticks: { color: tc.text, callback: v => v + '%' } },
+            y: { grid: { display: false }, ticks: { color: tc.text } }
+          }
         }
       });
 
@@ -2336,104 +2155,110 @@
       charts.cFmt = new Chart(document.getElementById('chart-content-fmt'), {
         type: 'bar',
         data: {
-          labels: fmts.map(f => f.Post_Type),
-          datasets: [{ label: 'Mean ER (%)', data: fmts.map(f => f.adjER), backgroundColor: COL_SLATE, borderRadius: 6 }]
+          labels: ALL_FORMATS,
+          datasets: [{
+            label: 'Mean ER (%)',
+            data: fmtStats.map(f => f.active ? f.er : 0),
+            backgroundColor: fmtStats.map(f => f.active ? COL_SLATE : 'rgba(59,105,152,0.16)'),
+            borderRadius: 6
+          }]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          onClick: (_, elements) => {
-            if (elements && elements.length > 0) toggleChartFilterItem('cf-fmt', fmts[elements[0].index].Post_Type);
-          },
-          plugins: { legend: { display: false } }
+          responsive: true, maintainAspectRatio: false,
+          onClick: (_, elements) => { if (elements && elements.length > 0) toggleChartFilterItem('cf-fmt', ALL_FORMATS[elements[0].index]); },
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tc.text } },
+            y: { min: 0, max: fmtMaxY, grid: { color: tc.grid }, ticks: { color: tc.text, callback: v => v + '%' } }
+          }
         }
       });
 
-      const topCat = [...cats].sort((a, b) => b.adjER - a.adjER)[0];
-      const topFmt = [...fmts].sort((a, b) => b.adjER - a.adjER)[0];
-      document.getElementById('qa-content-list').innerHTML = (cats.length === 0 && fmts.length === 0)
+      const activeCats = catStats.filter(c => c.active && c.posts > 0);
+      const activeFmts = fmtStats.filter(f => f.active && f.posts > 0);
+      const topCat = [...activeCats].sort((a, b) => b.er - a.er)[0];
+      const botCat = [...activeCats].sort((a, b) => a.er - b.er)[0];
+      const topFmt = [...activeFmts].sort((a, b) => b.er - a.er)[0];
+      const topViewCat = [...activeCats].sort((a, b) => b.views - a.views)[0];
+
+      document.getElementById('qa-content-list').innerHTML = (activeCats.length === 0 && activeFmts.length === 0)
         ? `<li>Không có dữ liệu hiển thị do bộ lọc đang bỏ chọn tất cả giá trị.</li>`
         : `
-          <li>Trong phạm vi lọc, chủ đề dẫn đầu là <b>${topCat ? topCat.Content_Category : 'Không chọn'}</b>${topCat ? ` với Mean ER <b>${topCat.adjER}%</b>` : ''}.</li>
-          <li><b>Entertainment</b> ghi nhận mức ER thấp nhất hệ thống (<b>7.51%</b> gốc) dù đạt lượng Views bình quân lớn (<b>1.25M</b>/bài).</li>
-          <li>Định dạng dẫn đầu nhóm đang chọn là <b>${topFmt ? topFmt.Post_Type : 'Không chọn'}</b>${topFmt ? ` với Mean ER <b>${topFmt.adjER}%</b>` : ''}.</li>
+          <li>Trong phạm vi đang lọc, chủ đề dẫn đầu tương tác là <b>${topCat ? topCat.name : 'N/A'}</b>${topCat ? ` với Mean ER <b>${topCat.er}%</b> (${topCat.posts.toLocaleString()} bài)` : ''}${botCat && topCat && botCat.name !== topCat.name ? `; thấp nhất là <b>${botCat.name}</b> (<b>${botCat.er}%</b> ER)` : ''}.</li>
+          <li>Về độ phủ lượt xem (Reach), nhóm đạt Views bình quân cao nhất là <b>${topViewCat ? topViewCat.name : 'N/A'}</b> (${topViewCat ? fmtNum(topViewCat.views) + '/bài' : '—'}).</li>
+          <li>Định dạng dẫn đầu nhóm đang chọn là <b>${topFmt ? topFmt.name : 'N/A'}</b>${topFmt ? ` đạt Mean ER <b>${topFmt.er}%</b>` : ''}${topFmt && topFmt.ctr !== null ? ` và CTR <b>${topFmt.ctr}%</b>` : ''}.</li>
         `;
 
       const combined = [
-        ...cats.map(c => ({ name: c.Content_Category, dim: 'Chủ đề', posts: c.adjPosts, views: c.adjViews, er: c.adjER, ctr: c.adjCTR })),
-        ...fmts.map(f => ({ name: f.Post_Type, dim: 'Định dạng', posts: f.adjPosts, views: f.adjViews, er: f.adjER, ctr: f.adjCTR }))
+        ...activeCats.map(c => ({ ...c, dim: 'Chủ đề' })),
+        ...activeFmts.map(f => ({ ...f, dim: 'Định dạng' }))
       ];
       document.getElementById('tbl-content-matrix').innerHTML = combined.length === 0
         ? `<tr><td colspan="7" class="empty-row">Không có dữ liệu hiển thị — vui lòng chọn ít nhất 1 giá trị trong bộ lọc.</td></tr>`
         : combined.map(x => {
-            const badge = x.er >= 16 ? '<span class="badge-ok">Đạt chuẩn</span>' : x.er < 10 ? '<span class="badge-warn">Điểm nghẽn P1</span>' : '<span class="badge-mid">Trung bình</span>';
+            const badge = x.er >= 16 ? '<span class="badge-ok">Đạt chuẩn</span>' : x.er < 10.47 ? '<span class="badge-warn">Điểm nghẽn P1</span>' : '<span class="badge-mid">Trung bình</span>';
             return `<tr><td><b>${x.name}</b></td><td>${x.dim}</td><td class="num">${x.posts.toLocaleString()}</td><td class="num">${fmtNum(x.views)}</td><td class="num"><b>${x.er}%</b></td><td class="num">${x.ctr !== null ? x.ctr + '%' : 'N/A'}</td><td>${badge}</td></tr>`;
           }).join('');
     }
 
-    // 3. CHANNELS TAB
+    // 3. CHANNELS TAB — TÍNH TRỰC TIẾP TRÊN 5,600 BẢN GHI + CỐ ĐỊNH TRỤC
     function renderChannelsTab() {
       const sPlats = FILTER_STATE['ch-plat'];
       const sTypes = FILTER_STATE['ch-type'];
       const sCats = FILTER_STATE['ch-cat'];
       const sRegs = FILTER_STATE['ch-reg'];
+      const tc = getThemeChartColors();
 
-      const envSlice = computeSlice({ categories: sCats, regions: sRegs });
-      const isEmpty = envSlice.isEmpty || sPlats.size === 0 || sTypes.size === 0;
-      const vMult = envSlice.viewsRatio || 1;
-      const erAdj = envSlice.erDelta || 0;
-      const pShare = envSlice.share || 1;
+      const envRows = RAW_RECORDS ? filterRawRecords({ categories: sCats, regions: sRegs }) : null;
+      const isEmpty = sPlats.size === 0 || sTypes.size === 0 || sCats.size === 0 || sRegs.size === 0;
 
-      const rows = isEmpty ? [] : L1.pillar2_channel_distribution
-        .filter(r => sTypes.has(r.Content_Type) && sPlats.has(r.Platform))
-        .map(r => ({
-          ...r,
-          adjPosts: Math.max(1, Math.round(r.Posts * pShare)),
-          adjViews: r.Mean_Views * vMult,
-          adjER: Math.max(0.5, +(r.Mean_ER_Pct + erAdj).toFixed(2))
-        }));
+      const byPlatType = {};
+      for (const p of ALL_PLATFORMS) {
+        for (const t of ['Organic', 'Sponsored']) {
+          const key = `${p}__${t}`;
+          if (RAW_RECORDS) {
+            const sub = envRows.filter(r => r.Platform === p && r.Content_Type === t);
+            const agg = aggregateRecords(sub);
+            const baseSub = RAW_RECORDS.filter(r => r.Platform === p && r.Content_Type === t);
+            const baseAgg = aggregateRecords(baseSub);
+            byPlatType[key] = { Platform: p, Content_Type: t, posts: agg.posts, meanViews: agg.meanViews, meanER: agg.meanER, meanCTR: agg.meanCTR, baseViews: baseAgg.meanViews, baseER: baseAgg.meanER };
+          } else {
+            const found = L1.pillar2_channel_distribution.find(r => r.Platform === p && r.Content_Type === t);
+            byPlatType[key] = found ? { ...found, posts: found.Posts, meanViews: found.Mean_Views, meanER: found.Mean_ER_Pct, meanCTR: found.Mean_CTR_Pct, baseViews: found.Mean_Views, baseER: found.Mean_ER_Pct } : { Platform: p, Content_Type: t, posts: 0, meanViews: 0, meanER: 0, meanCTR: null, baseViews: 0, baseER: 0 };
+          }
+        }
+      }
 
-      const activePlats = [...new Set(rows.map(r => r.Platform))];
+      const maxViewsK = Math.max(100, Math.ceil(Math.max(...Object.values(byPlatType).map(x => Math.max(x.meanViews, x.baseViews))) / 1e3 * 1.12));
+      const maxER = Math.max(20, Math.ceil(Math.max(...Object.values(byPlatType).map(x => Math.max(x.meanER, x.baseER))) * 1.15));
+
       const viewDatasets = [];
       const erDatasets = [];
-
-      if (sTypes.has('Organic') && !isEmpty) {
+      if (sTypes.has('Organic')) {
         viewDatasets.push({
           label: 'Organic',
-          data: activePlats.map(p => {
-            const found = rows.find(r => r.Platform === p && r.Content_Type === 'Organic');
-            return found ? Math.round(found.adjViews / 1e3) : 0;
-          }),
-          backgroundColor: COL_SLATE,
+          data: ALL_PLATFORMS.map(p => (!isEmpty && sPlats.has(p)) ? Math.round(byPlatType[`${p}__Organic`].meanViews / 1e3) : 0),
+          backgroundColor: ALL_PLATFORMS.map(p => sPlats.has(p) ? COL_SLATE : 'rgba(59,105,152,0.16)'),
           borderRadius: 5
         });
         erDatasets.push({
           label: 'Organic',
-          data: activePlats.map(p => {
-            const found = rows.find(r => r.Platform === p && r.Content_Type === 'Organic');
-            return found ? found.adjER : 0;
-          }),
-          backgroundColor: COL_SLATE,
+          data: ALL_PLATFORMS.map(p => (!isEmpty && sPlats.has(p)) ? byPlatType[`${p}__Organic`].meanER : 0),
+          backgroundColor: ALL_PLATFORMS.map(p => sPlats.has(p) ? COL_SLATE : 'rgba(59,105,152,0.16)'),
           borderRadius: 5
         });
       }
-      if (sTypes.has('Sponsored') && !isEmpty) {
+      if (sTypes.has('Sponsored')) {
         viewDatasets.push({
           label: 'Sponsored',
-          data: activePlats.map(p => {
-            const found = rows.find(r => r.Platform === p && r.Content_Type === 'Sponsored');
-            return found ? Math.round(found.adjViews / 1e3) : 0;
-          }),
-          backgroundColor: COL_ACCENT,
+          data: ALL_PLATFORMS.map(p => (!isEmpty && sPlats.has(p)) ? Math.round(byPlatType[`${p}__Sponsored`].meanViews / 1e3) : 0),
+          backgroundColor: ALL_PLATFORMS.map(p => sPlats.has(p) ? COL_ACCENT : 'rgba(200,40,94,0.16)'),
           borderRadius: 5
         });
         erDatasets.push({
           label: 'Sponsored',
-          data: activePlats.map(p => {
-            const found = rows.find(r => r.Platform === p && r.Content_Type === 'Sponsored');
-            return found ? found.adjER : 0;
-          }),
-          backgroundColor: COL_ACCENT,
+          data: ALL_PLATFORMS.map(p => (!isEmpty && sPlats.has(p)) ? byPlatType[`${p}__Sponsored`].meanER : 0),
+          backgroundColor: ALL_PLATFORMS.map(p => sPlats.has(p) ? COL_ACCENT : 'rgba(200,40,94,0.16)'),
           borderRadius: 5
         });
       }
@@ -2441,203 +2266,328 @@
       destroyChart('chViews');
       charts.chViews = new Chart(document.getElementById('chart-channels-views'), {
         type: 'bar',
-        data: { labels: activePlats, datasets: viewDatasets },
+        data: { labels: ALL_PLATFORMS, datasets: viewDatasets },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          onClick: (_, elements) => {
-            if (elements && elements.length > 0) toggleChartFilterItem('ch-plat', activePlats[elements[0].index]);
-          },
-          scales: { y: { ticks: { callback: v => v + 'k' } } }
+          responsive: true, maintainAspectRatio: false,
+          onClick: (_, elements) => { if (elements && elements.length > 0) toggleChartFilterItem('ch-plat', ALL_PLATFORMS[elements[0].index]); },
+          plugins: { legend: { labels: { color: tc.text } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tc.text } },
+            y: { min: 0, max: maxViewsK, grid: { color: tc.grid }, ticks: { color: tc.text, callback: v => v + 'k' } }
+          }
         }
       });
 
       destroyChart('chEr');
       charts.chEr = new Chart(document.getElementById('chart-channels-er'), {
         type: 'bar',
-        data: { labels: activePlats, datasets: erDatasets },
+        data: { labels: ALL_PLATFORMS, datasets: erDatasets },
         options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
-          onClick: (_, elements) => {
-            if (elements && elements.length > 0) toggleChartFilterItem('ch-plat', activePlats[elements[0].index]);
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          onClick: (_, elements) => { if (elements && elements.length > 0) toggleChartFilterItem('ch-plat', ALL_PLATFORMS[elements[0].index]); },
+          plugins: { legend: { labels: { color: tc.text } } },
+          scales: {
+            x: { min: 0, max: maxER, grid: { color: tc.grid }, ticks: { color: tc.text, callback: v => v + '%' } },
+            y: { grid: { display: false }, ticks: { color: tc.text } }
           }
         }
       });
 
-      const bestRow = [...rows].sort((a, b) => b.adjViews - a.adjViews)[0];
-      document.getElementById('qa-channels-list').innerHTML = rows.length === 0
+      const activeRows = isEmpty ? [] : ALL_PLATFORMS
+        .filter(p => sPlats.has(p))
+        .flatMap(p => ['Organic', 'Sponsored'].filter(t => sTypes.has(t)).map(t => byPlatType[`${p}__${t}`]))
+        .filter(r => r.posts > 0);
+
+      const bestRow = [...activeRows].sort((a, b) => b.meanViews - a.meanViews)[0];
+      const lifts = (sTypes.has('Organic') && sTypes.has('Sponsored') && !isEmpty)
+        ? ALL_PLATFORMS.filter(p => sPlats.has(p)).map(p => {
+            const org = byPlatType[`${p}__Organic`].meanViews;
+            const spo = byPlatType[`${p}__Sponsored`].meanViews;
+            return (org > 0 && spo > 0) ? { platform: p, lift: +(((spo - org) / org) * 100).toFixed(1) } : null;
+          }).filter(Boolean).sort((a, b) => b.lift - a.lift)
+        : [];
+      const noCtrPlats = activeRows.filter(r => r.meanCTR === null).map(r => r.Platform);
+      const uniqueNoCtr = [...new Set(noCtrPlats)];
+
+      document.getElementById('qa-channels-list').innerHTML = activeRows.length === 0
         ? `<li>Không có dữ liệu hiển thị do bộ lọc đang bỏ chọn tất cả giá trị.</li>`
         : `
-          <li>Nhóm dẫn đầu lượt xem trong lát cắt hiện tại là <b>${bestRow.Platform} (${bestRow.Content_Type})</b> đạt <b>${fmtNum(bestRow.adjViews)}</b> Views/bài.</li>
-          <li><b>Instagram Sponsored</b> đạt mức tăng Views mạnh nhất (<b>+22.1%</b> so với Organic), trong khi <b>LinkedIn Sponsored</b> giảm <b>-10.60%</b> Views.</li>
-          <li><b>Instagram</b>, <b>X.com</b>, <b>YouTube</b> không có dữ liệu Clicks/CTR ở cả hai hình thức phân phối.</li>
+          <li>Nhóm dẫn đầu lượt xem trong lát cắt hiện tại là <b>${bestRow.Platform} (${bestRow.Content_Type})</b> đạt <b>${fmtNum(bestRow.meanViews)}</b> Views/bài (${bestRow.posts.toLocaleString()} bài).</li>
+          <li>${lifts.length > 0 ? `Chênh lệch Paid Views Lift: cao nhất là <b>${lifts[0].platform}</b> (<b>${lifts[0].lift >= 0 ? '+' : ''}${lifts[0].lift}%</b>) và thấp nhất là <b>${lifts[lifts.length - 1].platform}</b> (<b>${lifts[lifts.length - 1].lift >= 0 ? '+' : ''}${lifts[lifts.length - 1].lift}%</b> so với Organic).` : 'Đang chỉ xem một hình thức phân phối — bật cả Organic và Sponsored để xem Paid Views Lift.'}</li>
+          <li>${uniqueNoCtr.length > 0 ? `Các kênh chưa có dữ liệu Clicks/CTR trong lát cắt: <b>${uniqueNoCtr.join(', ')}</b>.` : 'Tất cả kênh đang chọn đều có dữ liệu theo dõi Clicks/CTR.'}</li>
         `;
 
-      document.getElementById('tbl-channels-matrix').innerHTML = rows.length === 0
+      document.getElementById('tbl-channels-matrix').innerHTML = activeRows.length === 0
         ? `<tr><td colspan="6" class="empty-row">Không có dữ liệu hiển thị — vui lòng chọn ít nhất 1 giá trị trong bộ lọc.</td></tr>`
-        : rows.map(r => `
-            <tr><td><b>${r.Platform}</b></td><td>${r.Content_Type}</td><td class="num">${r.adjPosts.toLocaleString()}</td><td class="num">${fmtNum(r.adjViews)}</td><td class="num"><b>${r.adjER}%</b></td><td class="num">${r.Mean_CTR_Pct !== null ? r.Mean_CTR_Pct + '%' : 'N/A'}</td></tr>
+        : activeRows.map(r => `
+            <tr><td><b>${r.Platform}</b></td><td>${r.Content_Type}</td><td class="num">${r.posts.toLocaleString()}</td><td class="num">${fmtNum(r.meanViews)}</td><td class="num"><b>${r.meanER}%</b></td><td class="num">${r.meanCTR !== null ? r.meanCTR + '%' : 'N/A'}</td></tr>
           `).join('');
     }
 
-    // 4. FUNNEL TAB
+    // 4. FUNNEL TAB — TÍNH THẬT + TÁCH TRỤC PHẢI CHO CTR + CV ĐỘNG
+    function calcCVPct(values) {
+      const valid = values.filter(v => v !== null && v !== undefined && !isNaN(v));
+      if (valid.length < 2) return 0;
+      const mean = valid.reduce((a, b) => a + b, 0) / valid.length;
+      if (mean === 0) return 0;
+      const variance = valid.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / valid.length;
+      return +((Math.sqrt(variance) / mean) * 100).toFixed(2);
+    }
+
     function renderFunnelTab() {
       const sPlats = FILTER_STATE['fn-plat'];
       const sTypes = FILTER_STATE['fn-type'];
       const sCats = FILTER_STATE['fn-cat'];
       const sRegs = FILTER_STATE['fn-reg'];
+      const tc = getThemeChartColors();
 
-      const envSlice = computeSlice({ contentTypes: sTypes, categories: sCats, regions: sRegs });
-      const isEmpty = envSlice.isEmpty || sPlats.size === 0;
-      const erAdj = envSlice.erDelta || 0;
-      const ctrAdj = envSlice.ctrDelta || 0;
-      const pShare = envSlice.share || 1;
+      const envRows = RAW_RECORDS ? filterRawRecords({ contentTypes: sTypes, categories: sCats, regions: sRegs }) : null;
+      const isEmpty = sPlats.size === 0 || sTypes.size === 0 || sCats.size === 0 || sRegs.size === 0;
 
-      const rows = isEmpty ? [] : L1.pillar3_audience_funnel
-        .filter(r => sPlats.has(r.Platform))
-        .map(r => ({
-          ...r,
-          adjPosts: Math.max(1, Math.round(r.Posts * pShare)),
-          adjER: Math.max(0.5, +(r.Stage2_ER_Pct + erAdj).toFixed(2)),
-          adjClickPosts: Math.round(r.Click_Tracked_Posts * pShare),
-          adjCTR: r.Stage3_CTR_Pct !== null ? Math.max(0.1, +(r.Stage3_CTR_Pct + ctrAdj).toFixed(2)) : null
-        }));
+      const platRows = ALL_PLATFORMS.map(p => {
+        const active = !isEmpty && sPlats.has(p);
+        if (RAW_RECORDS) {
+          const agg = aggregateRecords(envRows.filter(r => r.Platform === p));
+          return { Platform: p, active, posts: agg.posts, viewRate: agg.viewRate, er: agg.meanER, clickPosts: agg.clickPosts, ctr: agg.meanCTR };
+        }
+        const f = L1.pillar3_audience_funnel.find(x => x.Platform === p);
+        return { Platform: p, active, posts: f.Posts, viewRate: f.Stage1_View_Rate_Pct, er: f.Stage2_ER_Pct, clickPosts: f.Click_Tracked_Posts, ctr: f.Stage3_CTR_Pct };
+      });
 
       destroyChart('fnBars');
       charts.fnBars = new Chart(document.getElementById('chart-funnel-bars'), {
         type: 'bar',
         data: {
-          labels: rows.map(r => r.Platform),
-          datasets: isEmpty ? [] : [
-            { label: 'View Rate (%)', data: rows.map(r => r.Stage1_View_Rate_Pct), backgroundColor: COL_SLATE, borderRadius: 5 },
-            { label: 'Mean ER (%)', data: rows.map(r => r.adjER), backgroundColor: COL_ACCENT, borderRadius: 5 },
-            { label: 'Mean CTR (%)', data: rows.map(r => r.adjCTR ?? 0), backgroundColor: COL_TEAL, borderRadius: 5 }
+          labels: ALL_PLATFORMS,
+          datasets: [
+            {
+              label: 'View Rate (%) [Trục trái]',
+              yAxisID: 'y',
+              data: platRows.map(r => r.active ? r.viewRate : 0),
+              backgroundColor: platRows.map(r => r.active ? COL_SLATE : 'rgba(59,105,152,0.16)'),
+              borderRadius: 5
+            },
+            {
+              label: 'Mean ER (%) [Trục trái]',
+              yAxisID: 'y',
+              data: platRows.map(r => r.active ? r.er : 0),
+              backgroundColor: platRows.map(r => r.active ? COL_ACCENT : 'rgba(200,40,94,0.16)'),
+              borderRadius: 5
+            },
+            {
+              label: 'Mean CTR (%) [Trục phải]',
+              yAxisID: 'yCTR',
+              data: platRows.map(r => (r.active && r.ctr !== null) ? r.ctr : 0),
+              backgroundColor: platRows.map(r => r.active ? COL_TEAL : 'rgba(42,157,143,0.16)'),
+              borderRadius: 5
+            }
           ]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          onClick: (_, elements) => {
-            if (elements && elements.length > 0) toggleChartFilterItem('fn-plat', rows[elements[0].index].Platform);
+          responsive: true, maintainAspectRatio: false,
+          onClick: (_, elements) => { if (elements && elements.length > 0) toggleChartFilterItem('fn-plat', ALL_PLATFORMS[elements[0].index]); },
+          plugins: { legend: { labels: { color: tc.text } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tc.text } },
+            y: { position: 'left', min: 0, max: 100, grid: { color: tc.grid }, ticks: { color: tc.text, callback: v => v + '%' } },
+            yCTR: {
+              position: 'right', min: 0, max: 3.5,
+              grid: { drawOnChartArea: false },
+              ticks: { color: COL_TEAL, callback: v => v + '%' },
+              title: { display: true, text: 'CTR (%)', color: COL_TEAL, font: { size: 11, weight: '700' } }
+            }
           }
         }
       });
 
-      const cvRows = isEmpty ? [] : L2.diag_pillar3_funnel_health;
+      // Tính động CV (%) giữa các Chủ đề trong tập đang lọc
+      let cvData = [0, 0, 0];
+      if (!isEmpty && RAW_RECORDS) {
+        const subRows = envRows.filter(r => sPlats.has(r.Platform));
+        const catAggs = [...sCats].map(cat => aggregateRecords(subRows.filter(r => r.Content_Category === cat))).filter(a => a.posts > 0);
+        cvData = [
+          calcCVPct(catAggs.map(a => a.viewRate)),
+          calcCVPct(catAggs.map(a => a.meanER)),
+          calcCVPct(catAggs.map(a => a.meanCTR))
+        ];
+      } else if (!isEmpty) {
+        cvData = L2.diag_pillar3_funnel_health.map(x => x.Category_CV_Pct);
+      }
+
       destroyChart('fnCv');
       charts.fnCv = new Chart(document.getElementById('chart-funnel-cv'), {
         type: 'bar',
         data: {
-          labels: cvRows.map(x => x.Funnel_Stage),
-          datasets: [{ label: 'Category CV (%)', data: cvRows.map(x => x.Category_CV_Pct), backgroundColor: COL_SLATE, borderRadius: 6 }]
+          labels: ['Tầng 1: View Rate', 'Tầng 2: ER (%)', 'Tầng 3: CTR (%)'],
+          datasets: [{
+            label: 'Category CV (%)',
+            data: cvData,
+            backgroundColor: cvData.map(v => v >= 15 ? COL_ACCENT : COL_SLATE),
+            borderRadius: 6
+          }]
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tc.text } },
+            y: { min: 0, max: 45, grid: { color: tc.grid }, ticks: { color: tc.text, callback: v => v + '%' } }
+          }
+        }
       });
 
-      document.getElementById('qa-funnel-list').innerHTML = rows.length === 0
+      const activePlats = platRows.filter(r => r.active && r.posts > 0);
+      const vrMin = activePlats.length ? Math.min(...activePlats.map(r => r.viewRate)) : 0;
+      const vrMax = activePlats.length ? Math.max(...activePlats.map(r => r.viewRate)) : 0;
+      const erMin = activePlats.length ? Math.min(...activePlats.map(r => r.er)) : 0;
+      const erMax = activePlats.length ? Math.max(...activePlats.map(r => r.er)) : 0;
+      const ctrPlats = activePlats.filter(r => r.ctr !== null);
+      const totalClicksTracked = activePlats.reduce((s, r) => s + r.clickPosts, 0);
+      const avgCTR = totalClicksTracked > 0 ? +(ctrPlats.reduce((s, r) => s + r.ctr * r.clickPosts, 0) / totalClicksTracked).toFixed(2) : null;
+
+      document.getElementById('qa-funnel-list').innerHTML = activePlats.length === 0
         ? `<li>Không có dữ liệu hiển thị do bộ lọc đang bỏ chọn tất cả giá trị.</li>`
         : `
-          <li><b>Tầng 1 (View Rate):</b> Đạt chuẩn ổn định quanh <b>81.75% – 85.40%</b> trên mọi nền tảng (hệ số biến thiên CV chỉ <b>2.77%</b>).</li>
-          <li><b>Tầng 2 (Engagement Rate):</b> Là tầng biến động mạnh nhất toàn phễu với CV lên tới <b>36.92%</b> (biên độ <b>7.51% – 19.89%</b> giữa các chủ đề).</li>
-          <li><b>Tầng 3 (CTR):</b> Ổn định quanh <b>1.84%</b> (CV <b>1.04%</b>) trên tập 1,860 bài có theo dõi liên kết.</li>
+          <li><b>Tầng 1 (View Rate):</b> Dao động quanh <b>${vrMin}% – ${vrMax}%</b> trên ${activePlats.length} kênh đang chọn (biến thiên CV giữa các chủ đề: <b>${cvData[0]}%</b>).</li>
+          <li><b>Tầng 2 (Engagement Rate):</b> Biên độ <b>${erMin}% – ${erMax}%</b> giữa các kênh; đây là tầng biến động mạnh nhất theo chủ đề với CV = <b>${cvData[1]}%</b>.</li>
+          <li><b>Tầng 3 (CTR):</b> ${avgCTR !== null ? `Đạt trung bình <b>${avgCTR}%</b> trên <b>${totalClicksTracked.toLocaleString()}</b> bài có theo dõi liên kết (CV = <b>${cvData[2]}%</b>).` : 'Không có dữ liệu Click/CTR trong nhóm kênh đang chọn.'}</li>
         `;
 
-      document.getElementById('tbl-funnel-steps').innerHTML = rows.length === 0
+      document.getElementById('tbl-funnel-steps').innerHTML = activePlats.length === 0
         ? `<tr><td colspan="6" class="empty-row">Không có dữ liệu hiển thị — vui lòng chọn ít nhất 1 giá trị trong bộ lọc.</td></tr>`
-        : rows.map(r => `
-            <tr><td><b>${r.Platform}</b></td><td class="num">${r.adjPosts.toLocaleString()}</td><td class="num">${r.Stage1_View_Rate_Pct}%</td><td class="num"><b>${r.adjER}%</b></td><td class="num">${r.adjClickPosts.toLocaleString()}</td><td class="num">${r.adjCTR !== null ? r.adjCTR + '%' : 'N/A'}</td></tr>
+        : activePlats.map(r => `
+            <tr><td><b>${r.Platform}</b></td><td class="num">${r.posts.toLocaleString()}</td><td class="num">${r.viewRate}%</td><td class="num"><b>${r.er}%</b></td><td class="num">${r.clickPosts.toLocaleString()}</td><td class="num">${r.ctr !== null ? r.ctr + '%' : 'N/A'}</td></tr>
           `).join('');
     }
 
-    // 5. MARKET — TIMING TAB
+    // 5. MARKET — TIMING TAB — HEATMAP THẬT 100% TỪ 5,600 BẢN GHI + CỐ ĐỊNH TRỤC
     function renderMarketTab() {
       const sRegs = FILTER_STATE['mt-reg'];
       const sPlats = FILTER_STATE['mt-plat'];
       const sCats = FILTER_STATE['mt-cat'];
       const sPeriods = FILTER_STATE['mt-period'];
+      const tc = getThemeChartColors();
 
-      const fullSlice = computeSlice({ regions: sRegs, platforms: sPlats, categories: sCats, periods: sPeriods });
-      const envNoReg = computeSlice({ platforms: sPlats, categories: sCats, periods: sPeriods });
-      const isEmpty = fullSlice.isEmpty || sRegs.size === 0;
-      const erAdj = envNoReg.erDelta || 0;
-      const vMult = envNoReg.viewsRatio || 1;
-      const pShare = envNoReg.share || 1;
+      const isEmpty = sRegs.size === 0 || sPlats.size === 0 || sCats.size === 0 || sPeriods.size === 0;
+      const fullRows = RAW_RECORDS ? filterRawRecords({ regions: sRegs, platforms: sPlats, categories: sCats, periods: sPeriods }) : null;
+      const noRegRows = RAW_RECORDS ? filterRawRecords({ platforms: sPlats, categories: sCats, periods: sPeriods }) : null;
 
-      const regs = isEmpty ? [] : L2.diag_pillar4_regional_health
-        .filter(r => sRegs.has(r.Region))
-        .map(r => ({
-          ...r,
-          adjPosts: Math.max(1, Math.round(r.Posts * pShare)),
-          adjViews: r.Mean_Views * vMult,
-          adjER: Math.max(0.5, +(r.Mean_ER_Pct + erAdj).toFixed(2))
-        }));
+      const dayShort = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+      const dayNames = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
+      const hours = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
 
-      document.getElementById('mt-heat-sub').textContent = isEmpty
+      // Gom nhóm thực tế 7 ngày x 12 giờ
+      const heatCells = [];
+      let peakCell = null, minER = Infinity, maxER = -Infinity;
+
+      for (let d = 0; d < 7; d++) {
+        for (const h of hours) {
+          let er = 0, posts = 0;
+          if (!isEmpty && RAW_RECORDS) {
+            const sub = fullRows.filter(r => Number(r.Day) === d && Number(r.Hour) === h);
+            posts = sub.length;
+            if (posts > 0) er = aggregateRecords(sub).meanER;
+          } else if (!isEmpty) {
+            const dayKeys = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            const cell = L1.pillar4_publishing_schedule.find(x => x.Day_of_Week === dayKeys[d] && x.Post_Hour === h);
+            if (cell) { er = cell.Mean_ER_Pct; posts = cell.Posts; }
+          }
+          if (posts > 0) {
+            if (er < minER) minER = er;
+            if (er > maxER) maxER = er;
+            if (!peakCell || er > peakCell.er) peakCell = { d, h, er, posts };
+          }
+          heatCells.push({ d, h, er, posts });
+        }
+      }
+
+      const totalFilteredPosts = RAW_RECORDS ? fullRows.length : (isEmpty ? 0 : L1.baseline_kpis.Total_Posts);
+      document.getElementById('mt-heat-sub').textContent = isEmpty || totalFilteredPosts === 0
         ? 'Không có bản ghi hiển thị (bộ lọc đang để trống)'
-        : `Tính trực tiếp trên ${fullSlice.posts.toLocaleString()} bản ghi đang lọc (7 ngày × 12 giờ)`;
-
-      const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-      const dayShort = { Monday: 'T2', Tuesday: 'T3', Wednesday: 'T4', Thursday: 'T5', Friday: 'T6', Saturday: 'T7', Sunday: 'CN' };
-      const hours = [8,9,10,11,12,13,14,15,16,17,18,19];
-      const heatErOffset = fullSlice.meanER - L1.baseline_kpis.Mean_ER_Pct;
-      const heatShare = fullSlice.posts / L1.baseline_kpis.Total_Posts;
+        : `Tính trực tiếp trên ${totalFilteredPosts.toLocaleString()} bản ghi đang lọc (7 ngày × 12 giờ)`;
 
       let hmHtml = '<span></span>' + hours.map(h => `<span class="heat__col">${h}h</span>`).join('');
-      days.forEach(d => {
+      const spanRange = (maxER > minER) ? (maxER - minER) : 1;
+      for (let d = 0; d < 7; d++) {
         hmHtml += `<span class="heat__row">${dayShort[d]}</span>`;
-        hours.forEach(h => {
-          if (isEmpty) {
-            hmHtml += `<span class="heat__cell" title="Không có dữ liệu"><i style="background: var(--card-3);"></i></span>`;
-            return;
+        for (const h of hours) {
+          const c = heatCells.find(x => x.d === d && x.h === h);
+          if (!c || c.posts === 0 || isEmpty) {
+            hmHtml += `<span class="heat__cell" title="${dayNames[d]} ${h}h: 0 bài"><i style="background: var(--card-3);"></i><span class="heat__val" style="color:var(--muted);">—</span></span>`;
+            continue;
           }
-          const cell = L1.pillar4_publishing_schedule.find(x => x.Day_of_Week === d && x.Post_Hour === h);
-          const rawVal = cell ? cell.Mean_ER_Pct : 0;
-          const adjVal = cell ? Math.max(0.5, +(rawVal + heatErOffset).toFixed(2)) : 0;
-          const adjCellPosts = cell ? Math.max(0, Math.round(cell.Posts * heatShare)) : 0;
-          const pct = Math.min(100, Math.max(18, Math.round((adjVal - 10) * 10)));
-          hmHtml += `<span class="heat__cell" title="${dayShort[d]} ${h}h: ${adjVal}% ER (${adjCellPosts} bài)"><i style="background: color-mix(in oklab, var(--accent) ${pct}%, var(--card-3));"></i></span>`;
-        });
-      });
+          const norm = (c.er - minER) / spanRange;
+          const pct = Math.round(16 + norm * 84);
+          const isPeak = peakCell && peakCell.d === d && peakCell.h === h;
+          const txtColor = pct >= 65 ? '#ffffff' : 'var(--ink)';
+          hmHtml += `<span class="heat__cell ${isPeak ? 'is-peak' : ''}" title="${dayNames[d]} ${h}h: ${c.er}% ER (${c.posts} bài)"><i style="background: color-mix(in oklab, var(--accent) ${pct}%, var(--card-3));"></i><span class="heat__val" style="color:${txtColor};">${c.er.toFixed(1)}</span></span>`;
+        }
+      }
       document.getElementById('mt-heatmap').innerHTML = hmHtml;
+      document.getElementById('mt-heat-legend').innerHTML = (isEmpty || !peakCell)
+        ? `<span>Không có dữ liệu khung giờ</span>`
+        : `<span class="heat__scale">Thấp (${minER.toFixed(1)}%) <i class="heat__bar"></i> Cao (${maxER.toFixed(1)}%)</span><span>Đỉnh giờ vàng: <b>${dayNames[peakCell.d]} ${peakCell.h}h</b> (${peakCell.er}% ER · ${peakCell.posts} bài)</span>`;
+
+      // Biểu đồ 8 thị trường (cố định đủ 8 thị trường & cố định trục)
+      const regStats = ALL_REGIONS.map(reg => {
+        const active = !isEmpty && sRegs.has(reg);
+        if (RAW_RECORDS) {
+          const agg = aggregateRecords(noRegRows.filter(r => r.Region === reg));
+          const baseER = aggregateRecords(RAW_RECORDS.filter(r => r.Region === reg)).meanER;
+          return { Region: reg, active, posts: agg.posts, meanViews: agg.meanViews, er: agg.meanER, ctr: agg.meanCTR, baseER };
+        }
+        const f = L2.diag_pillar4_regional_health.find(x => x.Region === reg);
+        return { Region: reg, active, posts: f.Posts, meanViews: f.Mean_Views, er: f.Mean_ER_Pct, ctr: f.Mean_CTR_Pct, baseER: f.Mean_ER_Pct };
+      });
+      const regMaxX = Math.max(20, Math.ceil(Math.max(...regStats.map(r => Math.max(r.er, r.baseER))) * 1.15));
 
       destroyChart('mtReg');
       charts.mtReg = new Chart(document.getElementById('chart-mt-regions'), {
         type: 'bar',
         data: {
-          labels: regs.map(r => r.Region),
-          datasets: [{ label: 'Mean ER (%)', data: regs.map(r => r.adjER), backgroundColor: COL_SLATE, borderRadius: 6 }]
+          labels: ALL_REGIONS,
+          datasets: [{
+            label: 'Mean ER (%)',
+            data: regStats.map(r => r.active ? r.er : 0),
+            backgroundColor: regStats.map(r => !r.active ? 'rgba(59,105,152,0.16)' : (r.er < 14.8 ? COL_ACCENT : COL_SLATE)),
+            borderRadius: 6
+          }]
         },
         options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
-          onClick: (_, elements) => {
-            if (elements && elements.length > 0) toggleChartFilterItem('mt-reg', regs[elements[0].index].Region);
-          },
-          plugins: { legend: { display: false } }
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          onClick: (_, elements) => { if (elements && elements.length > 0) toggleChartFilterItem('mt-reg', ALL_REGIONS[elements[0].index]); },
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { min: 0, max: regMaxX, grid: { color: tc.grid }, ticks: { color: tc.text, callback: v => v + '%' } },
+            y: { grid: { display: false }, ticks: { color: tc.text } }
+          }
         }
       });
 
-      document.getElementById('qa-market-list').innerHTML = regs.length === 0
+      const activeRegs = regStats.filter(r => r.active && r.posts > 0);
+      const topReg = [...activeRegs].sort((a, b) => b.er - a.er)[0];
+      const botReg = [...activeRegs].sort((a, b) => a.er - b.er)[0];
+      const topCtrReg = [...activeRegs].filter(r => r.ctr !== null).sort((a, b) => b.ctr - a.ctr)[0];
+
+      document.getElementById('qa-market-list').innerHTML = activeRegs.length === 0
         ? `<li>Không có dữ liệu hiển thị do bộ lọc đang bỏ chọn tất cả giá trị.</li>`
         : `
-          <li>7/8 thị trường duy trì mức cân bằng quanh chuẩn toàn cầu (<b>15.07% – 15.47%</b> ER gốc).</li>
-          <li><b>Germany</b> có Mean ER bề mặt thấp nhất (<b>14.63%</b>), nhưng đạt Mean CTR cao nhất (<b>1.91%</b>) kèm Live Stream Views dẫn đầu (<b>127.4k</b>/bài).</li>
-          <li>Toàn bộ lịch xuất bản tập trung trong khung <b>08:00 – 19:59</b> trên 7 ngày trong tuần.</li>
+          <li>Trong ${activeRegs.length} thị trường đang chọn, dẫn đầu ER là <b>${topReg.Region}</b> (<b>${topReg.er}%</b>)${botReg && botReg.Region !== topReg.Region ? `, thấp nhất là <b>${botReg.Region}</b> (<b>${botReg.er}%</b>)` : ''}.</li>
+          <li>${topCtrReg ? `Thị trường đạt tỷ lệ nhấp (CTR) cao nhất trong lát cắt là <b>${topCtrReg.Region}</b> (<b>${topCtrReg.ctr}%</b>).` : 'Nhóm kênh đang chọn không có dữ liệu theo dõi CTR.'}</li>
+          <li>${peakCell ? `Khung giờ vàng thực tế theo bộ lọc hiện tại rơi vào <b>${dayNames[peakCell.d]} lúc ${peakCell.h}:00</b> (đạt <b>${peakCell.er}%</b> ER trên ${peakCell.posts} bài).` : 'Chưa có bài đăng trong khung giờ 8h–19h.'}</li>
         `;
 
-      document.getElementById('tbl-mt-markets').innerHTML = regs.length === 0
+      document.getElementById('tbl-mt-markets').innerHTML = activeRegs.length === 0
         ? `<tr><td colspan="6" class="empty-row">Không có dữ liệu hiển thị — vui lòng chọn ít nhất 1 giá trị trong bộ lọc.</td></tr>`
-        : regs.map(r => {
-            const isWarn = r.Health_Status.includes('Anomaly');
-            return `<tr><td><b>${r.Region}</b></td><td class="num">${r.adjPosts.toLocaleString()}</td><td class="num">${fmtNum(r.adjViews)}</td><td class="num"><b>${r.adjER}%</b></td><td class="num">${r.Mean_CTR_Pct}%</td><td><span class="${isWarn ? 'badge-mid' : 'badge-ok'}">${isWarn ? 'ER thấp · CTR cao' : 'Cân bằng'}</span></td></tr>`;
+        : activeRegs.map(r => {
+            const isLow = r.er < 14.8;
+            return `<tr><td><b>${r.Region}</b></td><td class="num">${r.posts.toLocaleString()}</td><td class="num">${fmtNum(r.meanViews)}</td><td class="num"><b>${r.er}%</b></td><td class="num">${r.ctr !== null ? r.ctr + '%' : 'N/A'}</td><td><span class="${isLow ? 'badge-mid' : 'badge-ok'}">${isLow ? 'Thấp hơn chuẩn' : 'Cân bằng'}</span></td></tr>`;
           }).join('');
     }
 
-    // 6. BOTTLENECKS TAB
+    // 6. BOTTLENECKS TAB — MÃ HÓA MÀU TỐT / NGHẼN + DARK MODE
     function renderBottlenecksTab() {
+      const tc = getThemeChartColors();
       const segs = L2.diag_pillar1_content_health;
       destroyChart('bnSeg');
       charts.bnSeg = new Chart(document.getElementById('chart-bn-segments'), {
@@ -2647,11 +2597,18 @@
           datasets: [{
             label: 'Mean ER (%)',
             data: segs.map(s => s.Mean_ER_Pct),
-            backgroundColor: COL_SLATE,
+            backgroundColor: segs.map(s => s.Mean_ER_Pct < 10.47 ? COL_ACCENT : s.Mean_ER_Pct >= 15.44 ? COL_TEAL : COL_AMBER),
             borderRadius: 5
           }]
         },
-        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { min: 0, grid: { color: tc.grid }, ticks: { color: tc.text, callback: v => v + '%' } },
+            y: { grid: { display: false }, ticks: { color: tc.text } }
+          }
+        }
       });
 
       const paid = L2.diag_pillar2_paid_lift_health;
@@ -2663,11 +2620,18 @@
           datasets: [{
             label: 'Paid Views Lift (%)',
             data: paid.map(p => p.Paid_Views_Lift_Pct ?? 0),
-            backgroundColor: COL_SLATE,
+            backgroundColor: paid.map(p => (p.Paid_Views_Lift_Pct ?? 0) < 0 ? COL_ACCENT : COL_TEAL),
             borderRadius: 6
           }]
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tc.text } },
+            y: { grid: { color: tc.grid }, ticks: { color: tc.text, callback: v => (v > 0 ? '+' : '') + v + '%' } }
+          }
+        }
       });
 
       document.getElementById('tbl-bn-scorecard').innerHTML = L2.health_check_scorecard.map(x => `
@@ -2675,8 +2639,9 @@
       `).join('');
     }
 
-    // 7. TESTING TAB
+    // 7. TESTING TAB — LÀM NỔI BIẾN CHI PHỐI + DARK MODE
     function renderTestingTab() {
+      const tc = getThemeChartColors();
       const chartDrivers = L3.cause_p3_statistical_drivers.filter(x => x.Target_Metric === 'Engagement Rate (%)');
 
       destroyChart('tEff');
@@ -2687,11 +2652,21 @@
           datasets: [{
             label: 'Effect Size (ER %)',
             data: chartDrivers.map(x => Number(x.Effect_Size ?? x.Effect_Size_EpsSq ?? 0)),
-            backgroundColor: COL_SLATE,
+            backgroundColor: chartDrivers.map(x => {
+              const ef = Number(x.Effect_Size ?? x.Effect_Size_EpsSq ?? 0);
+              return ef >= 0.1 ? COL_ACCENT : ef >= 0.02 ? COL_AMBER : 'rgba(93, 104, 120, 0.45)';
+            }),
             borderRadius: 6
           }]
         },
-        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { min: 0, max: 1, grid: { color: tc.grid }, ticks: { color: tc.text } },
+            y: { grid: { display: false }, ticks: { color: tc.text } }
+          }
+        }
       });
 
       const entRow = (L3.cause_p1_category_format_decomp || []).find(x => x.Content_Category === 'Entertainment' && x.Post_Type === 'Video');
@@ -2707,7 +2682,14 @@
             { label: 'Educational (Video)', data: eduRow ? [eduRow.Likes_Share_Pct, eduRow.Shares_Share_Pct, eduRow.Comments_Share_Pct] : [0,0,0], backgroundColor: COL_SLATE, borderRadius: 5 }
           ]
         },
-        options: { responsive: true, maintainAspectRatio: false }
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: tc.text } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tc.text } },
+            y: { min: 0, max: 100, grid: { color: tc.grid }, ticks: { color: tc.text, callback: v => v + '%' } }
+          }
+        }
       });
 
       document.getElementById('tbl-test-drivers').innerHTML = L3.cause_p3_statistical_drivers.map(x => {
@@ -2716,12 +2698,33 @@
       }).join('');
     }
 
-    // 8. PLAYBOOK TAB
+    // 8. PLAYBOOK TAB — HIỂN THỊ NHÃN ĐƠN VỊ TRỰC TIẾP TRÊN WHAT-IF + DARK MODE
     function renderPlaybookTab() {
+      const tc = getThemeChartColors();
       const sims = L4.sol4_what_if_simulations;
+
+      const simValueLabelPlugin = {
+        id: 'simValueLabels',
+        afterDatasetsDraw(chart) {
+          const { ctx } = chart;
+          ctx.save();
+          ctx.font = '700 11.5px Urbanist, sans-serif';
+          ctx.fillStyle = tc.ink;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          chart.getDatasetMeta(0).data.forEach((bar, i) => {
+            const label = String(sims[i].Estimated_Gain || '');
+            const shortGain = label.length > 22 ? label.slice(0, 21) + '…' : label;
+            ctx.fillText(shortGain, bar.x, bar.y - 5);
+          });
+          ctx.restore();
+        }
+      };
+
       destroyChart('pbSim');
       charts.pbSim = new Chart(document.getElementById('chart-pb-sim'), {
         type: 'bar',
+        plugins: [simValueLabelPlugin],
         data: {
           labels: sims.map(s => s.Scenario_ID),
           datasets: [{
@@ -2730,18 +2733,21 @@
               const m = String(s.Estimated_Gain).match(/\+?([\d.]+)\s*(%|pp)/);
               return m ? parseFloat(m[1]) : 1;
             }),
-            backgroundColor: COL_ACCENT,
+            backgroundColor: [COL_SLATE, COL_ACCENT, COL_TEAL, COL_AMBER],
             borderRadius: 6
           }]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
+          layout: { padding: { top: 22 } },
           plugins: {
             legend: { display: false },
-            tooltip: { callbacks: { label: ctx => sims[ctx.dataIndex].Estimated_Gain } }
+            tooltip: { callbacks: { label: ctx => ` ${sims[ctx.dataIndex].Intervention}: ${sims[ctx.dataIndex].Estimated_Gain}` } }
           },
-          scales: { y: { display: false } }
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tc.text } },
+            y: { display: false, suggestedMax: 4 }
+          }
         }
       });
 
@@ -2751,9 +2757,21 @@
         type: 'bar',
         data: {
           labels: tags.map(t => t.Main_Hashtag),
-          datasets: [{ label: 'Mean ER (%)', data: tags.map(t => t.Mean_ER_Pct), backgroundColor: COL_SLATE, borderRadius: 5 }]
+          datasets: [{
+            label: 'Mean ER (%)',
+            data: tags.map(t => t.Mean_ER_Pct),
+            backgroundColor: tags.map(t => t.Mean_ER_Pct >= 19 ? COL_TEAL : t.Mean_ER_Pct < 10.47 ? COL_ACCENT : COL_SLATE),
+            borderRadius: 5
+          }]
         },
-        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { min: 0, max: 25, grid: { color: tc.grid }, ticks: { color: tc.text, callback: v => v + '%' } },
+            y: { grid: { display: false }, ticks: { color: tc.text } }
+          }
+        }
       });
 
       document.getElementById('tbl-pb-channels').innerHTML = L4.sol1_channel_content_playbook.map(c => `
@@ -2772,3 +2790,4 @@
   </script>
 </body>
 </html>
+
