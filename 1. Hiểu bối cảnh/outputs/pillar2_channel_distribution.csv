@@ -1,0 +1,12 @@
+﻿Platform,Content_Type,Posts,Mean_Impressions,Mean_Views,Mean_ER_Pct,Click_Tracked_Posts,Mean_CTR_Pct
+Facebook,Organic,179,1012333.0,841142.0,15.35,179,2.04
+Facebook,Sponsored,120,1145091.0,956298.0,15.21,120,2.05
+Instagram,Organic,799,1134422.0,945276.0,15.79,0,
+Instagram,Sponsored,199,1384227.0,1154019.0,16.08,0,
+LinkedIn,Organic,398,796608.0,665802.0,14.45,227,1.97
+LinkedIn,Sponsored,127,719576.0,595210.0,13.94,77,1.98
+TikTok,Organic,1009,997786.0,830611.0,15.28,1009,1.76
+TikTok,Sponsored,248,1213428.0,1007472.0,15.59,248,1.72
+X.com,Organic,1201,997420.0,832354.0,15.28,0,
+YouTube,Organic,1060,981399.0,819647.0,15.1,0,
+YouTube,Sponsored,260,1199062.0,996253.0,15.5,0,

@@ -1,0 +1,15 @@
+﻿Post_Type,Content_Type,Posts,Mean_Impressions,Mean_Views,Mean_Engagement,Mean_ER_Pct,Click_Tracked_Posts,Mean_CTR_Pct
+Article,Organic,150,1123896.0,942767.0,127916.0,15.24,150,1.98
+Article,Sponsored,57,1020128.0,843454.0,109267.0,14.81,57,1.98
+Carousel,Organic,35,1005575.0,841539.0,117028.0,14.63,19,1.97
+Carousel,Sponsored,9,778234.0,627675.0,76066.0,14.94,6,2.08
+Image,Organic,55,357823.0,295786.0,58311.0,19.63,0,
+Image,Sponsored,16,281084.0,235917.0,49360.0,20.51,0,
+Live Stream,Organic,54,439403.0,361788.0,53556.0,15.51,54,1.98
+Live Stream,Sponsored,14,325148.0,267854.0,31587.0,11.73,14,1.95
+PDF,Organic,15,889357.0,739326.0,109682.0,17.19,4,1.7
+PDF,Sponsored,1,1132218.0,981296.0,235499.0,24.0,0,
+Text,Organic,15,849354.0,704041.0,58180.0,8.49,0,
+Text,Sponsored,4,703039.0,587473.0,55715.0,9.15,0,
+Video,Organic,74,591649.0,495470.0,43428.0,8.8,0,
+Video,Sponsored,26,509268.0,423458.0,39007.0,9.18,0,

@@ -1,0 +1,4 @@
+﻿Funnel_Stage,Mean_Rate_Pct,Across_Category_Min_Pct,Across_Category_Max_Pct,Category_CV_Pct,Health_Status
+Stage 1: Impressions -> Views (Attention),83.54,83.39,83.66,0.12,Healthy: High & Consistent Top-Funnel Capture
+Stage 2: Views -> Engagement (Interest),15.28,7.51,19.89,36.92,Healthy Sensitivity: Strong Response to Content Relevance
+Stage 3: Impressions -> Clicks (Conversion CTR),1.84,1.81,1.86,1.04,Critical Anomaly: Bottom-Funnel Bottleneck (CTR Stagnation)

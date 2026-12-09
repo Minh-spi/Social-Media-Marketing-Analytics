@@ -1,6 +1,6 @@
 # Local Python environments and installed packages
 .venv/
-venv/
+venv/  
 env/
 **/.venv/
 **/.deps/
@@ -23,11 +23,17 @@ __pycache__/
 .idea/
 .vscode/
 
+
 # Build and OS files
 build/
 dist/
+note.md
 *.egg-info/
 Thumbs.db
 .DS_Store
+indexdashboard.html
 
 # Keep datasets, executed notebooks and portfolio artifacts tracked.
+Social Media Marketing Performance Analytics.pdf
+double-diamond-skill.md
+báo cáo.md

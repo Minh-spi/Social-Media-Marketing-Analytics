@@ -1,0 +1,22 @@
+﻿Target_Metric,Factor,Sample_Size,Num_Groups,Statistic_H_or_Rho,P_Value,Effect_Size,Driver_Classification
+Engagement Rate (%),Platform,5600,6,27.2368,5.1e-05,0.0049,Weak Driver (Có ý nghĩa nhưng tác động nhỏ)
+Engagement Rate (%),Content_Type,5600,2,0.6692,0.413322,0.0001,No Significant Effect (Không ảnh hưởng)
+Engagement Rate (%),Content_Category,5600,5,4505.8111,0.0,0.8048,Strong Driver (Tác động mạnh)
+Engagement Rate (%),Post_Type,5600,7,315.0415,0.0,0.0563,Weak Driver (Có ý nghĩa nhưng tác động nhỏ)
+Engagement Rate (%),Main_Hashtag,5600,16,4263.8356,0.0,0.7615,Strong Driver (Tác động mạnh)
+Engagement Rate (%),Region,5600,8,13.087,0.070016,0.0023,No Significant Effect (Không ảnh hưởng)
+Engagement Rate (%),Time_Slot,5600,3,4.5153,0.104597,0.0008,No Significant Effect (Không ảnh hưởng)
+Engagement Rate (%),Day_of_Week,5600,7,2.8118,0.832073,0.0005,No Significant Effect (Không ảnh hưởng)
+Click-Through Rate (%),Platform,1860,3,82.7622,0.0,0.0445,Weak Driver (Có ý nghĩa nhưng tác động nhỏ)
+Click-Through Rate (%),Content_Type,1860,2,0.3595,0.548779,0.0002,No Significant Effect (Không ảnh hưởng)
+Click-Through Rate (%),Content_Category,1860,5,1.5029,0.826136,0.0008,No Significant Effect (Không ảnh hưởng)
+Click-Through Rate (%),Post_Type,1860,7,47.9689,0.0,0.0258,Weak Driver (Có ý nghĩa nhưng tác động nhỏ)
+Click-Through Rate (%),Main_Hashtag,1860,16,75.6996,0.0,0.0407,Weak Driver (Có ý nghĩa nhưng tác động nhỏ)
+Click-Through Rate (%),Region,1860,8,9.152,0.241926,0.0049,No Significant Effect (Không ảnh hưởng)
+Click-Through Rate (%),Time_Slot,1860,3,0.4737,0.789119,0.0003,No Significant Effect (Không ảnh hưởng)
+Click-Through Rate (%),Day_of_Week,1860,7,1.4612,0.962033,0.0008,No Significant Effect (Không ảnh hưởng)
+Spearman: Views vs Engagement_Rate_Pct,Views -> Engagement_Rate_Pct,5600,0,-0.3852,0.0,0.1484,Moderate Correlation
+Spearman: Views vs CTR_Pct,Views -> CTR_Pct,1860,0,0.0195,0.400603,0.0004,No Correlation
+Spearman: Engagement_Rate_Pct vs CTR_Pct,Engagement_Rate_Pct -> CTR_Pct,1860,0,-0.0192,0.408853,0.0004,No Correlation
+Spearman: Post_Hour vs Engagement_Rate_Pct,Post_Hour -> Engagement_Rate_Pct,5600,0,0.0354,0.008113,0.0013,Weak / Negligible Correlation
+Spearman: Post_Hour vs CTR_Pct,Post_Hour -> CTR_Pct,1860,0,0.0285,0.21957,0.0008,No Correlation

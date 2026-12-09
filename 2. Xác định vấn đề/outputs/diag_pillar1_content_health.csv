@@ -1,0 +1,13 @@
+﻿Segment,Posts,Post_Share_Pct,Mean_Views,Median_Views,Mean_ER_Pct,Click_Tracked_Posts,Mean_CTR_Pct,Dimension,Mean_Video_Views,Mean_Live_Views,Health_Status,Benchmark_Med_ER,Benchmark_Q1_ER,Benchmark_Med_CTR
+Educational,2026,36.18,590825.0,285002.0,19.89,618,1.81,Content_Category,,,Healthy: Within Normal Benchmark,15.44,10.47,1.81
+Product Promotion,1385,24.73,1392336.0,1424464.0,11.59,481,1.84,Content_Category,,,Healthy: Within Normal Benchmark,15.44,10.47,1.81
+Entertainment,877,15.66,1250280.0,767331.0,7.51,285,1.85,Content_Category,,,Critical Anomaly: High Volume / Sub-Q1 ER,15.44,10.47,1.81
+Customer Story,735,13.12,498744.0,269383.0,19.88,296,1.86,Content_Category,,,Opportunity Gap: High Efficiency / Under-invested,15.44,10.47,1.81
+Event / Webinar,577,10.3,377481.0,267567.0,13.94,180,1.85,Content_Category,,,Healthy: Within Normal Benchmark,15.44,10.47,1.81
+Video,2948,52.64,1235123.0,,14.42,1077,1.78,Post_Type,1217578.0,0.0,Healthy: Within Normal Benchmark,15.44,10.47,1.81
+Image,996,17.79,359195.0,,17.86,74,2.12,Post_Type,0.0,0.0,Healthy: Within Normal Benchmark,15.44,10.47,1.81
+Live Stream,924,16.5,378519.0,,14.97,386,1.82,Post_Type,0.0,594495.0,Healthy: Within Normal Benchmark,15.44,10.47,1.81
+Text,458,8.18,466684.0,,15.95,87,1.96,Post_Type,0.0,0.0,Healthy: Within Normal Benchmark,15.44,10.47,1.81
+Article,207,3.7,915420.0,,15.12,207,1.98,Post_Type,0.0,0.0,Healthy: Within Normal Benchmark,15.44,10.47,1.81
+Carousel,51,0.91,829777.0,,14.51,25,1.99,Post_Type,0.0,0.0,Healthy: Within Normal Benchmark,15.44,10.47,1.81
+PDF,16,0.29,754449.0,,17.62,4,1.7,Post_Type,0.0,0.0,Healthy: Within Normal Benchmark,15.44,10.47,1.81

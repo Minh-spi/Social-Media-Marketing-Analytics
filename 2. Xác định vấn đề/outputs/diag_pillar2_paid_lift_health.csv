@@ -1,0 +1,7 @@
+﻿Platform,Organic_Posts,Sponsored_Posts,Organic_Mean_Views,Sponsored_Mean_Views,Paid_Views_Lift_Pct,Organic_ER_Pct,Sponsored_ER_Pct,Paid_ER_Diff_Pts,Organic_CTR_Pct,Sponsored_CTR_Pct,Health_Status
+Facebook,179,120,841142.0,956298.0,13.69,15.35,15.21,-0.14,2.04,2.05,Healthy: Positive Paid Views Lift (> 0%)
+Instagram,799,199,945276.0,1154019.0,22.08,15.79,16.08,0.29,,,Healthy: Positive Paid Views Lift (> 0%)
+LinkedIn,398,127,665802.0,595210.0,-10.6,14.45,13.94,-0.51,1.97,1.98,Critical Anomaly: Negative Paid Views Lift (< 0%)
+TikTok,1009,248,830611.0,1007472.0,21.29,15.28,15.59,0.31,1.76,1.72,Healthy: Positive Paid Views Lift (> 0%)
+X.com,1201,0,832354.0,,,15.28,,,,,Warning: Untapped Paid Channel (0% Sponsored)
+YouTube,1060,260,819647.0,996253.0,21.55,15.1,15.5,0.4,,,Healthy: Positive Paid Views Lift (> 0%)
