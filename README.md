@@ -65,6 +65,7 @@ Pipeline được thiết kế theo luồng dữ liệu một chiều từ xử 
 
    * Ba đòn bẩy thực sự mở khóa `CTR` (`1,84%` trung bình) là **Nền tảng** ($\varepsilon^2 = 0,0445$), **Hashtag** ($\varepsilon^2 = 0,0407$) và **Định dạng tĩnh** (`Image` đạt `2,12%` CTR; `Carousel` đạt `1,99%` CTR).
 
+<<<<<<< HEAD
 4. **Thị trường Ngách Chuyển đổi Cao:**
 
    * **Germany** đứng cuối về ER tổng (`14,63%`) nhưng dẫn đầu toàn bộ 8 quốc gia về **CTR (`1,91%`)** và lượt xem **Live Stream (`671.469` views/buổi**, vượt `+15,2%` trung bình 7 thị trường còn lại).
@@ -76,6 +77,10 @@ Với giả định **giữ nguyên tổng ngân sách và tổng sản lượng
 * **Điều chuyển ngân sách kênh:** Cắt `127` slot `Sponsored` kém hiệu quả trên `LinkedIn` chuyển sang `Instagram Sponsored` $\rightarrow$ dự phóng **`+35,48M` lượt xem** (`+0,74%`).
 
 * **Tái cân bằng danh mục:** Dịch chuyển `25%` sản lượng `Entertainment` (`219` bài) sang `Educational` & `Customer Story` $\rightarrow$ dự phóng **`+0,48` điểm % ER** (`+4,21M` lượt tương tác).
+=======
+Windows có thể báo đường dẫn quá dài khi cài JupyterLab vào folder project này. Dashboard không cần JupyterLab. Có thể dùng VS Code với kernel `.venv` để làm notebook; launcher chỉ cài dependencies dashboard, không cài JupyterLab.
+```
+>>>>>>> d682cd7df5b196f685c535f0b66567c76483a96f
 
 * **Tối ưu định dạng chốt CTR:** Chuyển `25%` bài gắn link (`365` bài) sang `Image` / `Carousel` / `Article` kết hợp nhóm Hashtag chuyển đổi (`#MemeMonday` `2,37%`, `#NewRelease` `2,14%`, `#SaaSLaunch` `2,12%`) $\rightarrow$ dự phóng **`+0,04` điểm % CTR** (`+846,5K` lượt nhấp).
 
