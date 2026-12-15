@@ -65,7 +65,6 @@ Pipeline được thiết kế theo luồng dữ liệu một chiều từ xử 
 
    * Ba đòn bẩy thực sự mở khóa `CTR` (`1,84%` trung bình) là **Nền tảng** ($\varepsilon^2 = 0,0445$), **Hashtag** ($\varepsilon^2 = 0,0407$) và **Định dạng tĩnh** (`Image` đạt `2,12%` CTR; `Carousel` đạt `1,99%` CTR).
 
-<<<<<<< HEAD
 4. **Thị trường Ngách Chuyển đổi Cao:**
 
    * **Germany** đứng cuối về ER tổng (`14,63%`) nhưng dẫn đầu toàn bộ 8 quốc gia về **CTR (`1,91%`)** và lượt xem **Live Stream (`671.469` views/buổi**, vượt `+15,2%` trung bình 7 thị trường còn lại).
